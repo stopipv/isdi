@@ -23,6 +23,7 @@ from isdi.config import get_config
 
 from . import blocklist
 from . import parse_dump
+from . import permission_risk
 
 from .android_permissions import all_permissions, get_all_accessibility_apps
 from . import runcmd
@@ -355,6 +356,39 @@ class AppScanner:
         """Get detailed info for an app."""
         details = self.get_multiple_app_details(serialno, [appid], hashed=hashed)
         return details.get(appid, ({}, {}))
+
+    def app_permissions(
+        self, serialno: str, appid: str, hashed: bool = False
+    ) -> List[Dict]:
+        """Android permissions of appid from the stored dump, most sensitive first."""
+        ddump = self._get_dump(serialno, hashed=hashed)
+        if not isinstance(ddump, parse_dump.AndroidDump):
+            return []
+        return permission_risk.classify(ddump.permissions(appid))
+
+    def apps_with_permission(
+        self, serialno: str, name: str, hashed: bool = False
+    ) -> List[Dict]:
+        """Apps in the stored dump that have or request permission name,
+        granted first: [{appId, title, granted, kind, system}]."""
+        ddump = self._get_dump(serialno, hashed=hashed)
+        if not isinstance(ddump, parse_dump.AndroidDump):
+            return []
+        found = ddump.apps_with_permission(name)
+        titles = self.app_titles(serialno, [a for a, _ in found], hashed=hashed)
+        system = set(ddump.system_apps())
+        rows = [
+            {
+                "appId": appid,
+                "title": titles.get(appid, ""),
+                "granted": p["granted"],
+                "kind": p["kind"],
+                "system": appid in system,
+            }
+            for appid, p in found
+        ]
+        rows.sort(key=lambda r: (r["granted"] is not True, (r["title"] or r["appId"]).lower()))
+        return rows
 
     def find_spyapps(self, serialno: str) -> Dict[str, Dict[str, Any]]:
         """Installed apps of the device with their names, flags and scores."""

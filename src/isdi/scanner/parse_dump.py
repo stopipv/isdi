@@ -536,6 +536,77 @@ class AndroidDump(PhoneDump):
             and v["installerPackageName"] not in approved_installers
         ]
 
+    _RUNTIME_PERM_RE = re.compile(r"^\s*([\w.]+): granted=(true|false)", re.M)
+
+    def permissions(self, appid) -> list:
+        """Permissions of appid: [{"name", "granted" (bool or None), "kind"}].
+
+        kind is "runtime" (the person was asked, e.g. location) or "install"
+        (granted at install). Runtime permissions are listed per user; a
+        permission counts as granted if any user the app is installed for
+        granted it. Permissions only listed as requested have granted=None.
+        """
+        a = self._get_apps().get(appid)
+        if not a:
+            return []
+        app = self.df["package"][0]["Packages"][a["packageKey"]]
+        perms = {}
+
+        def add(name, granted, kind):
+            old = perms.get(name)
+            if old is None or (granted and not old["granted"]):
+                perms[name] = {"name": name, "granted": granted, "kind": kind}
+
+        def add_block(block, kind):
+            if isinstance(block, dict):
+                # {"android.permission.X: granted": True} (flags, if any, are dropped)
+                for k, v in block.items():
+                    add(k.split(":", 1)[0].strip(), v is True or str(v).startswith("true"), kind)
+            elif isinstance(block, str):
+                for name, granted in self._RUNTIME_PERM_RE.findall(block):
+                    add(name, granted == "true", kind)
+
+        def add_runtime(v):
+            # The "User N:" block parses differently across Android versions:
+            # one string, a dict, or a list of dicts and strings.
+            if isinstance(v, dict):
+                for k, sub in v.items():
+                    if k == "runtime permissions":
+                        add_block(sub, "runtime")
+                    elif isinstance(sub, (dict, list, str)):
+                        add_runtime(sub)
+            elif isinstance(v, list):
+                for sub in v:
+                    add_runtime(sub)
+            elif isinstance(v, str) and "runtime permissions:" in v:
+                add_block(v.split("runtime permissions:", 1)[1], "runtime")
+
+        add_block(app.get("install permissions"), "install")
+        add_block(app.get("runtime permissions"), "runtime")  # older Android
+        for k, v in app.items():
+            # Skip users (work profile, guest) the app is not installed for.
+            if k.startswith("User ") and "installed=true" in repr(v):
+                add_runtime(v)
+        requested = app.get("requested permissions") or []
+        if isinstance(requested, str):
+            requested = requested.split()
+        elif isinstance(requested, dict):
+            requested = list(requested)
+        for name in requested:
+            name = str(name).split(":", 1)[0].strip()
+            if name and name not in perms:
+                perms[name] = {"name": name, "granted": None, "kind": "requested"}
+        return list(perms.values())
+
+    def apps_with_permission(self, name) -> list:
+        """[(appid, permission dict)] for every app that has or requests name."""
+        if getattr(self, "_perm_index", None) is None:
+            self._perm_index = {}
+            for appid in self.all_apps():
+                for p in self.permissions(appid):
+                    self._perm_index.setdefault(p["name"], []).append((appid, p))
+        return self._perm_index.get(name, [])
+
     def info(self, appid):
         d = self.df
         if not d:

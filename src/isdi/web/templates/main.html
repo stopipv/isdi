@@ -8,7 +8,7 @@
         <link rel=stylesheet type=text/css
               href="{{ url_for('static', filename='bootstrap.min.css') }}">
         <link rel=stylesheet type=text/css
-              href="{{ url_for('static', filename='style.css') }}?234">
+              href="{{ url_for('static', filename='style.css') }}?235">
         <script src="{{ url_for('static', filename='jquery-3.7.1.min.js') }}"></script>
         <script src="{{ url_for('static', filename='bootstrap.bundle.min.js') }}"></script>
         <script src="{{ url_for('static', filename='myjscript.js') }}?6"></script>
@@ -104,6 +104,9 @@
         {% endif %}
         {% if task == 'app' %}
           {% include "app.html" %}
+        {% endif %}
+        {% if task == 'permission' %}
+          {% include "permission.html" %}
         {% endif %}
         {% if task == 'form' %}
           {% include "form.html" %}

@@ -1,0 +1,78 @@
+{#- Android permissions of one app, grouped by sensitivity and category.
+    Each button opens the list of all apps with that permission. -#}
+{% set granted = permissions | selectattr("granted") | list %}
+<h4 class="mt-4">Permissions on this phone</h4>
+<p class="mb-2">
+    {% for level in levels %}
+    {% set n = granted | selectattr("level", "equalto", level) | list | length %}
+    <span class="perm-count perm-{{ level }}">{{ n }} {{ level_labels[level] | lower }}</span>
+    {% endfor %}
+    <span class="text-muted small ml-1">granted, out of {{ permissions | length }} permissions.</span>
+</p>
+<p class="text-muted small mb-2">
+    <span class="perm-btn perm-high perm-legend">Granted</span>
+    <span class="perm-btn perm-high perm-not-granted perm-legend">Not granted</span>
+    &nbsp;A <i>not granted</i> permission was asked for, but the person said no (or has not been asked yet).
+    Click a permission to see every app on this phone that has it.
+</p>
+<div class="custom-control custom-switch mb-3">
+    <input type="checkbox" class="custom-control-input" id="perm-show-names"
+           onchange="document.getElementById('perm-groups').classList.toggle('perm-show-names', this.checked)">
+    <label class="custom-control-label small" for="perm-show-names">Show Android permission names</label>
+</div>
+
+<div id="perm-groups">
+{% for level in levels %}
+{% set level_perms = permissions | selectattr("level", "equalto", level) | list %}
+{% if level_perms %}
+<details class="perm-level-block perm-level-{{ level }}" {% if level != "low" %}open{% endif %}>
+    <summary>
+        <span class="perm-level-title">{{ level_labels[level] }}</span>
+        <span class="text-muted small">({{ level_perms | selectattr("granted") | list | length }} granted of {{ level_perms | length }})</span>
+    </summary>
+    {% for category, icon in categories.items() %}
+    {% set cat_perms = level_perms | selectattr("category", "equalto", category) | list %}
+    {% if cat_perms %}
+    <div class="perm-category">
+        <div class="perm-category-name">{{ icon }} {{ category }}</div>
+        <div class="perm-buttons">
+        {% for p in cat_perms %}
+            <a class="perm-btn perm-{{ p.level }}{% if not p.granted %} perm-not-granted{% endif %}"
+               href="{{ url_for('permission_apps', device=device, serial=serial, name=p.name) }}"
+               target="_blank" rel="noopener"
+               title="{{ p.name }}{% if p.description %} — {{ p.description }}{% endif %}">
+                <span class="perm-label">{{ p.label }}</span>
+                {% if p.granted is sameas false %}<span class="perm-state">not granted</span>
+                {% elif p.granted is none %}<span class="perm-state">requested</span>{% endif %}
+                <code class="perm-name">{{ p.name }}</code>
+            </a>
+        {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+</details>
+{% endif %}
+{% endfor %}
+</div>
+
+<details class="mt-2 mb-3">
+    <summary class="small">All {{ permissions | length }} permissions as a table</summary>
+    <div class="table-wrap mt-2">
+    <table class="table table-sm table-bordered small">
+        <thead><tr><th>Permission</th><th>Android name</th><th>Sensitivity</th><th>Granted</th><th>What it allows</th></tr></thead>
+        <tbody>
+        {% for p in permissions %}
+        <tr>
+            <td><a href="{{ url_for('permission_apps', device=device, serial=serial, name=p.name) }}" target="_blank" rel="noopener">{{ p.label }}</a></td>
+            <td><code>{{ p.name }}</code></td>
+            <td><span class="perm-count perm-{{ p.level }}">{{ p.level }}</span></td>
+            <td>{% if p.granted %}yes{% elif p.granted is none %}requested{% else %}no{% endif %}
+                <span class="text-muted">({{ p.kind }})</span></td>
+            <td>{{ p.description }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</details>

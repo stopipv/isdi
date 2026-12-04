@@ -1,101 +1,264 @@
-<div class="container isdi-page">
-    <div>
+{#- Screenshot slot. The placeholder PNGs in static/images/instructions/ are
+    meant to be replaced with real screenshots of the same name. -#}
+{% macro shot(file, caption) -%}
+<figure class="figure isdi-shot">
+    <img class="figure-img img-fluid rounded border" loading="lazy"
+         src="{{ url_for('static', filename='images/instructions/' ~ file) }}"
+         alt="{{ caption }}">
+    <figcaption class="figure-caption">{{ caption }}</figcaption>
+</figure>
+{%- endmacro %}
+
+<style>
+  .isdi-shot { display: block; max-width: 260px; margin: 8px 0 16px; }
+  .isdi-shots { display: flex; flex-wrap: wrap; gap: 16px; }
+  .isdi-shots .isdi-shot { margin: 0; }
+  .isdi-instructions h4 { margin-top: 28px; }
+  .isdi-instructions h5 { margin-top: 20px; }
+  .isdi-instructions ol > li { margin-bottom: 10px; }
+</style>
+
+<div class="container isdi-page isdi-instructions">
     <a href="#" onclick="close_window('Close these device setup instructions?');return false;">close these instructions</a>
-        <div class="row">
-            <div class="border p-4">
-		    <h3>Documentation of <span style="color: green; font-family: monospace; font-size: 0.3in">{{ title.title }}</span></h3>
-                Simple tool to check Android or iOS mobile devices for IPS-spyware.
-                Code: <code><a href="https://github.com/stopipv/isdi">available on GitHub</a></code>
 
-                <h4>Prepare your device for scanning</h4>
-		You must connect your Android or iOS device with a USB charging cable to the computer that is running
-		the {{ title.title }}. In order to allow the scanner to communicate with your device, please follow the
-		steps below for the type of device you own.<br><br>
+    <div class="border p-4 mt-2">
+        <h3>Preparing a device for <span style="color: green; font-family: monospace;">{{ title }}</span></h3>
+        <p>
+            ISDi checks Android phones and iPhones for apps that can be used to
+            spy on someone (stalkerware, spouseware, and dual-use apps). The phone is connected to
+            this computer with a USB cable, and the scan reads the list of installed apps and their
+            permissions. Nothing is installed on the phone.
+            Source code: <a href="https://github.com/stopipv/isdi" target="_blank" rel="noopener">github.com/stopipv/isdi</a>.
+        </p>
 
-                <h5>iOS (iPhone, iPad)</h5>
-        <img class="content-image" src="{{ url_for('static', filename='images/apple.resized.png') }}">
-                There is not much preparation required for iOS, just connect the USB cable, on
-                the device you should see a prompt asking for the device passcode (sometimes called a "pin" code)
-                number. The passcode has to be entered to unlock the device, and trust the
-                computer to allow scan the iPhone. 
-                <b>Troubleshooting:</b> Sometimes the {{ title.title }} might fail to recognize the
-                iOS device. Try opening iTunes on macOS, and see if the device is
-                listed. Disconnect the device from the USB cable, reconnect, and try scanning again. 
+        <nav>
+            <b>On this page:</b>
+            <a href="#before">Before you start</a> &middot;
+            <a href="#ios">iPhone / iPad</a> &middot;
+            <a href="#ios-devmode">iOS Developer Mode</a> &middot;
+            <a href="#android">Android</a> &middot;
+            <a href="#after">After the scan</a>
+        </nav>
 
-                <h5>Android Devices</h5>
-        <img class="content-image" src="{{ url_for('static', filename='images/android.resiz.png') }}">
-                For an Android device, the <code>developer options</code> on the device need to be
-		activated. Developer options provide functionality for {{ title.title }} to communicate with 
-		the device. The exact steps might vary from device manufacturer and version of
-                Android, but roughly the following steps will help you activate developer
-                options and USB debugging. 
-		
-		<br> <br>
-		<b>Note about developer options:</b> {{ title.title }} will try to deactivate the developer
-                mode at the end of the scan. For some devices this procedure may not work, so if
-                    you anticipate any issues with modifying your device's settings, 
-		    then please don't turn it on, or scan your device.
+        <!-- ============================================================ -->
+        <h4 id="before">Before you start</h4>
+        <ul>
+            <li><b>Use a data cable.</b> Some cheap or "charge-only" cables carry power but no data,
+                and the phone will never show up. If nothing happens when you plug in, try another cable
+                or USB port.</li>
+            <li><b>Connect one phone at a time.</b></li>
+            <li><b>The phone's owner should do every step on the phone</b> &mdash; unlocking it,
+                entering the passcode, and approving the connection. These prompts exist so that a
+                computer cannot read the phone without the owner's permission.</li>
+            <li><b>Keep the phone unlocked</b> and plugged in until the scan finishes. Leave it
+                plugged in while you look through the results, too: opening an app's details reads
+                from the phone again.</li>
+            <li><b>Think about what the changes might reveal.</b> Turning on Android Developer
+                options or iOS Developer Mode leaves a visible setting on the phone. If someone else
+                checks this phone, they may notice it. The <a href="#after">After the scan</a> section
+                explains how to turn everything back off.</li>
+        </ul>
 
-                <ol>
-                    <li>Go to Settings. Either find the Settings app in the device drawer, or
-                        pull down from the top notification bar, on the top right you will see a gear
-                        type icon (<b>&#9881;</b>) for settings.</li>
-                    <li>Scroll down to find About Phone, search for <code>Build number</code>,
-                        tap on the build number 6-8 times to activate the developer mode. For some
-                        devices, Build number might be hidden under Software info. (<b>Warning:</b> For
-                        most device we can turn it off (see step 4), but there are some devices this
-                        cannot be undone. This will not interfere with any of the device’s common
-                        functionality, but does not leave the device at the state as it was before the
-                        scanning.)</li>
-                    <li>Next step is to turning on <code>USB debugging</code>. Go to
-                        <code>Settings</code>&rarr;<code>Developer options</code>&rarr;<code>USB debugging</code>.
-                        Tap on the toggle switch to turn it on.
+        <table class="table table-sm table-bordered" style="max-width: 720px;">
+            <thead class="thead-light">
+                <tr><th></th><th>To scan</th><th>To use PhoneView (view the screen)</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th>iPhone / iPad</th>
+                    <td>Unlock, tap <i>Trust</i>, enter passcode</td>
+                    <td>The same, plus <a href="#ios-devmode">Developer Mode</a> (iOS 16 and later)</td>
+                </tr>
+                <tr>
+                    <th>Android</th>
+                    <td>Developer options + USB debugging, then <i>Allow</i></td>
+                    <td>Nothing extra</td>
+                </tr>
+            </tbody>
+        </table>
 
-			<br></br>
-            <img class="content-image" src="{{ url_for('static', filename='images/usb_android.resized.png') }}" style="display: block; margin: 0 auto;"><br>
-			<b>Note:</b> You may need to check the device's notification tray to ensure the 
-			connection is being used for <code>'File Transfer'</code>. If there is a message from
-			the system with 'Charging this device via USB', tap it and select <code>'File Transfer'</code> under 'Use USB For'.
-		    </li>
-                    <!-- 
-                         the developer mode is turned on, connect the device to the laptop using the
-                         correct USB cable. In the device a dialogue box will appear with message "Do you
-                         trust this computer?" (or something similar).  Saying okay to this will allow
-                         the computer the scan the device via the USB cable.  Tap okay.  Press the
-                         “Android” button on the left side of the Phone Scanner page in browser. Let the
-                         scan finish.  (Troubleshooting: If {{ title.title }} does not find any app, refresh
-                         the page once. If still doesn’t work, disconnect the USB cable from the device,
-                         reconnect, and refresh the page. Last option, manually scroll over the apps on
-                         the device by going to ‘Settings → Apps’, and see if anything looks suspicious.
-                         Once the scan is done, the page will look like the following.  There are three
-                         main input the researcher has to enter.  Client ID (The researcher has to pick
-                         the client ID) The left side notes are any general notes about the client the
-                         researchers want to record.  There are fields for taking notes for each App,
-                         record any comment form the client about the apps (especially the ones which are
-                         flagged) in the Notes input field beside each app.   -->
-                        <li><b>Turning off developer options:</b>
-                            <!-- Finally, after the interview is over, press the save button to save
-                                 the information in the database. To reset the page press the Reset. [Note: this
-                                 will also create a database entry, just in case someone accidentally presses
-                                 reset.]   -->
-                            The scanner will automatically try to reset the developer options
-                            once Save or Reset is pressed. Restart the device to get to original
-                            state. If you still see the developer options (a.k.a, developer
-                            mode) is on, open <code>Settings</code>&rarr;<code>Apps</code>, you
-                            will see list of apps installed in your device. Find the app
-                            <code>Settings</code> in list of apps, tap on it, and tap clear data
-                            (sometimes clear data option is listed inside Storage).  This should
-                            clean the developer options. [Warning: For some Android, device this
-                            might fail. So please check the settings again. developer options ,
-                            but not all.]</li>
-                </ol>
+        <!-- ============================================================ -->
+        <h4 id="ios">iPhone / iPad</h4>
+        <img class="content-image" style="max-width: 80px;" alt="Apple"
+             src="{{ url_for('static', filename='images/apple.resized.png') }}">
+        <p>A normal scan needs no settings changes on an iPhone. You only need the owner to trust
+            this computer.</p>
+        <ol>
+            <li><b>Unlock the iPhone and connect it</b> to this computer with the USB cable.
+                Keep it on the home screen.</li>
+            <li><b>Tap <i>Trust</i></b> on the <i>"Trust This Computer?"</i> prompt that appears on
+                the phone, then <b>enter the phone's passcode</b> when asked.
+                <div class="isdi-shots">
+                    {{ shot('ios-trust-prompt.png', '"Trust This Computer?" prompt') }}
+                    {{ shot('ios-trust-passcode.png', 'Enter the passcode to confirm') }}
+                </div>
+            </li>
+            <li><b>Wait for the phone to appear in ISDi.</b> The device list on the main
+                page updates by itself. While the phone is waiting for <i>Trust</i> it is listed as
+                not trusted yet; once trusted, it shows the phone's model and name.</li>
+            <li>Click <b>Scan</b>. The scan usually takes a few seconds.</li>
+        </ol>
 
-            </div>
-        </div>
-        
-        <br/><br/>
-        <div class="border p-4"> 
-            Send your feedback to <a href="mailto:rahul@cs.cornell.edu">rahul@cs.cornell.edu</a>
-        </div>
+        <h5>Troubleshooting (iPhone)</h5>
+        <ul>
+            <li><b>The <i>Trust</i> prompt never appears.</b> Unplug the cable, unlock the phone, and
+                plug it back in. If the phone was told <i>Don't Trust</i> earlier, it will not ask again
+                until its trust settings are reset: <code>Settings</code> &rarr; <code>General</code>
+                &rarr; <code>Transfer or Reset iPhone</code> &rarr; <code>Reset</code> &rarr;
+                <code>Reset Location &amp; Privacy</code>.</li>
+            <li><b>The phone is not detected at all.</b>
+                <ul>
+                    <li><i>macOS:</i> open <b>Finder</b> and check that the phone shows up in the sidebar.</li>
+                    <li><i>Windows / WSL2:</i> install Apple's <b>Apple Devices</b> app (or iTunes) from the
+                        Microsoft Store; it provides the USB driver for iPhones. Open it once with the phone
+                        connected.</li>
+                    <li><i>Linux:</i> make sure the <code>usbmuxd</code> service is installed and running
+                        (<code>sudo apt install usbmuxd</code>).</li>
+                </ul>
+            </li>
+            <li><b>Detected but the scan fails.</b> The phone may have locked. Unlock it, keep the screen
+                on, and scan again.</li>
+            <li><b>Still stuck?</b> Run <code>pymobiledevice3 usbmux list</code> in a terminal (on WSL2,
+                <code>pymobiledevice3.exe usbmux list</code> in Windows). If the phone isn't listed there,
+                the problem is the cable, driver, or trust &mdash; not ISDi.</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <h5 id="ios-devmode">iOS Developer Mode (only needed for PhoneView)</h5>
+        <p>
+            <b>Skip this if you only want to scan.</b> Developer Mode is needed only when you want to see
+            the iPhone's screen in the browser with <b>PhoneView</b>, on iOS 16 or later. (Phones on iOS 15
+            or earlier don't have this setting and don't need it.) Turning it on requires restarting the
+            phone, so do it before the session if you can.
+        </p>
+        <ol>
+            <li>Connect and trust the phone as described above.</li>
+            <li>On the phone, open <code>Settings</code> &rarr; <code>Privacy &amp; Security</code>,
+                scroll to the bottom, and tap <code>Developer Mode</code>.
+                {{ shot('ios-devmode-settings.png', 'Settings → Privacy & Security → Developer Mode') }}
+                <b>If <i>Developer Mode</i> is not listed:</b> iOS hides it until the phone has been
+                connected to a developer tool. With the phone connected and trusted, run this in a
+                terminal on this computer, then reopen Settings:
+                <pre class="mt-2"><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
+                (On WSL2, run <code>pymobiledevice3.exe amfi reveal-developer-mode</code> in a Windows
+                terminal.)
+            </li>
+            <li>Turn on the <b>Developer Mode</b> switch, then tap <b>Restart</b>.
+                {{ shot('ios-devmode-restart.png', 'Turn on the switch, then Restart') }}
+            </li>
+            <li>After the phone restarts, unlock it. An alert asks <i>"Turn On Developer Mode?"</i>.
+                Tap <b>Turn On</b> and enter the passcode.
+                {{ shot('ios-devmode-confirm.png', '"Turn On Developer Mode?" after the restart') }}
+            </li>
+            <li>Reconnect the phone if needed, then press the <b>PhoneView</b> button in
+                ISDi. The owner may be asked to approve the connection on the phone again.</li>
+        </ol>
+
+        <!-- ============================================================ -->
+        <h4 id="android">Android</h4>
+        <img class="content-image" style="max-width: 80px;" alt="Android"
+             src="{{ url_for('static', filename='images/android.resiz.png') }}">
+        <p>
+            Android phones only talk to a computer after <b>USB debugging</b> is turned on, and that
+            switch lives in the hidden <b>Developer options</b> menu. Menu names vary between
+            manufacturers and Android versions; the most common ones are listed below.
+        </p>
+        <ol>
+            <li><b>Turn on Developer options.</b> Open <code>Settings</code> &rarr;
+                <code>About phone</code>, find <code>Build number</code>, and tap it
+                <b>7 times</b>. Enter the phone's PIN if asked. You will see
+                <i>"You are now a developer!"</i> (or <i>"Developer mode has been turned on"</i>).
+                {{ shot('android-build-number.png', 'Tap Build number 7 times') }}
+                Where <i>Build number</i> is on common phones:
+                <table class="table table-sm table-bordered mt-2" style="max-width: 640px;">
+                    <tbody>
+                        <tr><td>Google Pixel, stock Android</td><td><code>Settings &rarr; About phone &rarr; Build number</code></td></tr>
+                        <tr><td>Samsung</td><td><code>Settings &rarr; About phone &rarr; Software information &rarr; Build number</code></td></tr>
+                        <tr><td>Xiaomi / Redmi / POCO</td><td><code>Settings &rarr; About phone &rarr; OS version</code> (or <code>MIUI version</code>) &mdash; tap that instead</td></tr>
+                        <tr><td>OnePlus / OPPO / Realme</td><td><code>Settings &rarr; About device &rarr; Version &rarr; Build number</code></td></tr>
+                        <tr><td>Motorola</td><td><code>Settings &rarr; About phone &rarr; Build number</code></td></tr>
+                    </tbody>
+                </table>
+                If you can't find it, type <i>build number</i> into the search bar at the top of Settings.
+            </li>
+            <li><b>Turn on USB debugging.</b> Go back to <code>Settings</code> and open
+                <code>Developer options</code> (on Pixel: <code>Settings &rarr; System &rarr; Developer
+                options</code>; on Samsung it is at the bottom of the main Settings list). Turn on
+                <code>USB debugging</code> and confirm with <b>OK</b>.
+                {{ shot('android-usb-debugging.png', 'Developer options → USB debugging') }}
+            </li>
+            <li><b>Connect the phone and allow the computer.</b> Plug in the USB cable. The phone asks
+                <i>"Allow USB debugging?"</i> and shows this computer's key fingerprint. Tap
+                <b>Allow</b>. <b>Leave "Always allow from this computer" unticked</b>, so the phone will
+                not trust this computer after the session.
+                {{ shot('android-allow-usb-debugging.png', '"Allow USB debugging?" prompt — leave "Always allow" unticked') }}
+            </li>
+            <li><b>Wait for the phone to appear in ISDi</b>, then click <b>Scan</b>.</li>
+        </ol>
+
+        <h5>Troubleshooting (Android)</h5>
+        <ul>
+            <li><b>The <i>Allow USB debugging?</i> prompt doesn't appear,</b> or the phone is listed as
+                <i>unauthorized</i>: unlock the phone and look for the prompt (it can be hidden behind the
+                lock screen). If it still doesn't appear, unplug the cable, go to
+                <code>Developer options</code> &rarr; <code>Revoke USB debugging authorizations</code>,
+                turn USB debugging off and on again, and plug back in.</li>
+            <li><b>The phone is charging but not detected.</b> Pull down the notification shade and tap
+                the <i>"Charging this device via USB"</i> notification. Under <i>Use USB for</i>, choose
+                <b>File transfer</b> (sometimes called <i>MTP</i>). Some phones only enable debugging in
+                this mode.
+                <br>
+                <img class="content-image my-2" style="max-width: 260px;" alt="Choosing File Transfer for USB"
+                     src="{{ url_for('static', filename='images/usb_android.resized.png') }}">
+            </li>
+            <li><b>Listed as <i>no permissions</i> (Linux).</b> adb isn't allowed to open the USB device.
+                Install the udev rules (<code>sudo apt install android-sdk-platform-tools-common</code>),
+                then unplug and replug the phone.</li>
+            <li><b>Still stuck?</b> Run <code>adb devices</code> in a terminal (on WSL2,
+                <code>adb.exe devices</code> in Windows). The phone should be listed as <code>device</code>.
+                <code>unauthorized</code> means the <i>Allow</i> prompt hasn't been accepted; no entry at
+                all means a cable, driver, or USB-debugging problem. On Windows, some phones (Samsung,
+                Xiaomi and others) need the manufacturer's USB driver.</li>
+        </ul>
+
+        <!-- ============================================================ -->
+        <h4 id="after">After the scan: undo the changes</h4>
+        <p>
+            ISDi does <b>not</b> change these settings back by itself. When you're done,
+            click <b>Close App and End Session</b>, unplug the phone, and then:
+        </p>
+
+        <h5>Android</h5>
+        <ol>
+            <li>Open <code>Developer options</code> and tap
+                <code>Revoke USB debugging authorizations</code>, so this computer is no longer trusted.</li>
+            <li>Turn off <code>USB debugging</code>.</li>
+            <li>Turn off Developer options completely using the <b>main switch at the top</b> of the
+                Developer options screen (<i>Use developer options</i>). On most phones this also hides the
+                menu again.
+                {{ shot('android-devoptions-off.png', 'Main Developer options switch — turn it off') }}
+            </li>
+        </ol>
+
+        <h5>iPhone / iPad</h5>
+        <ol>
+            <li>If Developer Mode was turned on for PhoneView, turn it off:
+                <code>Settings</code> &rarr; <code>Privacy &amp; Security</code> &rarr;
+                <code>Developer Mode</code> &rarr; switch off, then restart. (The menu entry stays
+                visible afterwards; that is normal.)</li>
+            <li>To make the phone forget this computer: <code>Settings</code> &rarr; <code>General</code>
+                &rarr; <code>Transfer or Reset iPhone</code> &rarr; <code>Reset</code> &rarr;
+                <code>Reset Location &amp; Privacy</code>. This only resets which computers are trusted and
+                which apps may use location and other permissions &mdash; it does not erase data. Apps will
+                ask for those permissions again the next time they're opened.
+                {{ shot('ios-reset-location-privacy.png', 'Reset → Reset Location & Privacy') }}
+            </li>
+        </ol>
+    </div>
+
+    <div class="border p-4 my-4">
+        Found a problem with these instructions or the tool? Please
+        <a href="https://github.com/stopipv/isdi/issues" target="_blank" rel="noopener">open an issue on GitHub</a>
+        or email <a href="mailto:rahul@cs.cornell.edu">rahul@cs.cornell.edu</a>.
     </div>
 </div>

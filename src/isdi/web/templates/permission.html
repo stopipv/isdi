@@ -1,0 +1,51 @@
+{#- All apps on the scanned phone with one Android permission. -#}
+{% set user_apps = apps | rejectattr("system") | list %}
+{% set system_apps = apps | selectattr("system") | list %}
+{% macro app_table(rows) -%}
+<div class="table-wrap">
+<table class="table table-sm table-bordered applist-table">
+    <thead><tr><th>App</th><th>Granted</th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+    <tr{% if not a.granted %} class="perm-refused"{% endif %}>
+        <td><a href="{{ url_for('app_details', device=device, appId=a.appId, serial=serial) }}"
+               target="_blank" rel="noopener">{{ a.title or a.appId }}</a>
+            {% if a.title %}<br><code class="small">{{ a.appId }}</code>{% endif %}</td>
+        <td>{% if a.granted %}<b>Yes</b>{% elif a.granted is none %}Requested{% else %}No{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{%- endmacro %}
+
+<div class="container isdi-page">
+    <br/>
+    <h2>{{ permission.icon }} {{ permission.label }}</h2>
+    <p class="mb-1">
+        <span class="perm-count perm-{{ permission.level }}">{{ level_labels[permission.level] }}</span>
+        <code class="ml-2">{{ permission.name }}</code>
+    </p>
+    {% if permission.description %}<p>{{ permission.description }}</p>{% endif %}
+
+    {% if not apps %}
+    <p class="text-muted">No app on this phone has this permission.</p>
+    {% else %}
+    <p>
+        <b>{{ apps | selectattr("granted") | list | length }}</b> of {{ apps | length }} apps that ask
+        for this permission have it granted. Apps that were refused are greyed out.
+    </p>
+
+    <h4>Apps installed by the user ({{ user_apps | length }})</h4>
+    {% if user_apps %}{{ app_table(user_apps) }}{% else %}<p class="text-muted">None.</p>{% endif %}
+
+    {% if system_apps %}
+    <details class="mb-4">
+        <summary><h4 class="d-inline">Pre-installed system apps ({{ system_apps | length }})</h4></summary>
+        <p class="text-muted small mt-2">Apps that came with the phone. These usually need the permission
+            for built-in features.</p>
+        {{ app_table(system_apps) }}
+    </details>
+    {% endif %}
+    {% endif %}
+</div>
