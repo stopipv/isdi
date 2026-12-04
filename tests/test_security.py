@@ -279,8 +279,32 @@ def test_sign_in_with_pasted_token(client):
         assert s["csrf"]
 
 
+def test_sign_in_with_pasted_link(client):
+    token = get_config().ACCESS_TOKEN
+    link = f"https://wyse-03.tail1234.ts.net/?token={token}"
+    r = client.post("/login", data={"token": f" {link}\n", "next": "/instruction"})
+    assert r.status_code == 303
+    assert client.get("/instruction").status_code == 200
+
+
+def test_session_cookie_is_lax_httponly(client):
+    # Lax so that a link clicked in an email or a sheet signs in (Strict cookies set
+    # during a cross-site redirect are not sent back); CSRF tokens guard changes.
+    r = client.get(f"/?token={get_config().ACCESS_TOKEN}")
+    cookie = r.headers.get("Set-Cookie", "")
+    assert "SameSite=Lax" in cookie and "HttpOnly" in cookie
+
+
 @pytest.mark.parametrize("target", ["https://evil.example/", "//evil.example/", "/\\evil.example", ""])
 def test_sign_in_never_redirects_off_site(client, target):
     r = client.post("/login", data={"token": get_config().ACCESS_TOKEN, "next": target})
     assert r.status_code == 303
     assert r.headers["Location"] in ("/", "http://localhost/")
+
+
+def test_pages_do_not_render_python_objects(authed):
+    # e.g. {{ title.title }} on a str renders "<built-in method title ...>"
+    client, _ = authed
+    for path in ("/", "/instruction"):
+        page = client.get(path).get_data(as_text=True)
+        assert "built-in method" not in page and "object at 0x" not in page, path

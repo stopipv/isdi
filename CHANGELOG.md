@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Sign-in links work when clicked in an email or a spreadsheet.** The session cookie is
+  now `SameSite=Lax` instead of `Strict`: a Strict cookie set while following a link from
+  another site is not sent back on the redirect, so ISDi showed its sign-in page instead.
+  Changes still need the CSRF token.
+- The sign-in box also accepts a whole pasted link (`https://…/?token=…`), not just the token.
+
 ## 1.1.0 (2026-11-02)
 ### Removed
 - **Privacy Checkup** and everything behind it (the `/privacy` pages, the adb

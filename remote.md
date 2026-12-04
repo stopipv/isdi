@@ -130,7 +130,7 @@ and can end the session at any moment by unplugging the phone.
 | Network | ISDi and PhoneView listen on 127.0.0.1 only; nothing is reachable from the LAN or the internet. |
 | Transport | `tailscale serve` provides HTTPS with a valid certificate, and WireGuard encryption between devices. |
 | Who can connect | Tailnet membership plus your access rule (only `group:consultants`, only ports 443 and 8443). |
-| Who can use the apps | A new random token every time ISDi starts. It is swapped for an HttpOnly, SameSite=Strict session cookie, and ISDi also requires CSRF tokens on every change. PhoneView's token is derived from ISDi's, so only a signed-in ISDi user is handed a PhoneView link. |
+| Who can use the apps | A new random token every time ISDi starts. It is swapped for an HttpOnly, SameSite=Lax session cookie (Lax so that the link works when clicked in an email), and ISDi also requires CSRF tokens on every change. PhoneView's token is derived from ISDi's, so only a signed-in ISDi user is handed a PhoneView link. |
 | Cross-site attacks | Host and Origin allow-lists in PhoneView, a strict Content-Security-Policy, and no framing. |
 | Accountability | PhoneView logs each view's start and end with the consultant's Tailscale login to `~/.cache/isdi/logs/phoneview-audit.jsonl`. Tailscale removes forged identity headers. |
 | Phone | Every session needs the owner to unlock the phone and approve USB debugging or Trust. |

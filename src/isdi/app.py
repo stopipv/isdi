@@ -119,6 +119,14 @@ def _login_page(token: str, next_path: str, error: str = ""):
     return body, 403
 
 
+def _pasted_token(text: str) -> str:
+    """The token from the sign-in box: the token itself, or a whole pasted link."""
+    text = text.strip()
+    if "token=" in text:
+        text = text.split("token=", 1)[1].split("&", 1)[0].split("#", 1)[0]
+    return text.strip()
+
+
 def _same(a, b) -> bool:
     return bool(a) and bool(b) and hmac.compare_digest(str(a), str(b))
 
@@ -131,9 +139,13 @@ def install_security(app, token: str) -> None:
     token is then stripped from the URL by a redirect. Static files are
     exempt because they contain nothing device- or client-specific.
     """
+    # Lax, not Strict: a consultant opens the ?token= link from an email or a sheet,
+    # and the browser treats the redirect that follows as cross-site, so a Strict
+    # cookie set by it is not sent back and the sign-in fails. Lax still keeps the
+    # cookie off cross-site POSTs; every change also needs the CSRF token.
     app.config.update(
         SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SAMESITE="Strict",
+        SESSION_COOKIE_SAMESITE="Lax",
     )
 
     @app.before_request
@@ -152,7 +164,7 @@ def install_security(app, token: str) -> None:
         # The sign-in form: the token is POSTed, so it stays out of URLs and logs.
         if request.path == LOGIN_PATH and request.method == "POST":
             next_path = request.form.get("next", "/")
-            if _same(request.form.get("token", "").strip(), token):
+            if _same(_pasted_token(request.form.get("token", "")), token):
                 session["auth"] = token
                 session["csrf"] = secrets.token_urlsafe(32)
                 return redirect(_safe_next(next_path), code=303)
