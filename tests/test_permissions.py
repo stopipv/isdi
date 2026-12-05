@@ -66,3 +66,55 @@ def test_classify_orders_by_sensitivity_then_granted():
 def test_unknown_permission_is_low():
     p = describe("com.example.permission.C2D_MESSAGE")
     assert p["level"] == LOW and p["category"] == "Other" and p["label"] == "C2d message"
+
+
+# A small `dumpsys package` in the layout ISDi saves (scanner.AndroidScanner writes
+# "DUMP OF SERVICE <name>" headers). Like real dumps, it starts with "Database
+# versions:" and ends with loose "Package warning messages" log lines.
+DUMPSYS_PACKAGE = """
+DUMP OF SERVICE package
+Database versions:
+  Internal:
+    sdkVersion=34 databaseVersion=3
+
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        abc123 com.example.spy/.Main filter def456
+
+Packages:
+  Package [com.example.spy] (abc123):
+    userId=10123
+    pkg=Package{abc123 com.example.spy}
+    versionName=1.0
+    install permissions:
+      android.permission.INTERNET: granted=true
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+    User 0: ceDataInode=12345 installed=true hidden=false suspended=false stopped=false
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET ]
+        android.permission.RECORD_AUDIO: granted=false, flags=[ ]
+
+Package warning messages:
+1/2/70 3:07 AM: No package manager settings file
+1/2/70 3:07 AM: [PM]Build Info: 1234
+
+DUMP OF SERVICE appops
+"""
+
+
+def test_permissions_from_a_parsed_dump(tmp_path):
+    # End to end: parse a dump file the way a scan does, then read an app's
+    # permissions. Unlike the tests above, this does not assume how the parser
+    # shapes d["package"], so a parser change must keep permissions() working.
+    f = tmp_path / "phone_android.txt"
+    f.write_text(DUMPSYS_PACKAGE, encoding="utf-8")
+    dump = parse_dump.AndroidDump(str(f))
+    assert list(dump._get_apps()) == ["com.example.spy"]
+    perms = {p["name"]: p for p in dump.permissions("com.example.spy")}
+    assert perms["android.permission.INTERNET"] == {
+        "name": "android.permission.INTERNET", "granted": True, "kind": "install"}
+    assert perms["android.permission.ACCESS_FINE_LOCATION"]["granted"] is True
+    assert perms["android.permission.ACCESS_FINE_LOCATION"]["kind"] == "runtime"
+    assert perms["android.permission.RECORD_AUDIO"]["granted"] is False
+    assert dump.info("com.example.spy")   # the app's details page reads the same section
