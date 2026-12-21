@@ -603,7 +603,7 @@ class AndroidDump(PhoneDump):
         a = self._get_apps().get(appid)
         if not a:
             return []
-        app = self.df["package"][0]["Packages"][a["packageKey"]]
+        app = self._packages_section(self.df)[a["packageKey"]]
         perms = {}
 
         def add(name, granted, kind):

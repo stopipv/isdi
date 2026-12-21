@@ -105,3 +105,8 @@ isdi = [
     "web/static/images/usb_android.resized.png",
     "web/static/images/waiting.gif",
 ]
+
+[tool.pytest.ini_options]
+# Only collect the test suite. The root test_routes.py is a diagnostic script
+# that calls create_app() on import, which steals the routes from the test app.
+testpaths = ["tests"]
