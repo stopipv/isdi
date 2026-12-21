@@ -1,7 +1,6 @@
 # Changelog
 
-## Unreleased
-
+## 1.1.1 (2026-12-21)
 - **Sign-in links work when clicked in an email or a spreadsheet.** The session cookie is
   now `SameSite=Lax` instead of `Strict`: a Strict cookie set while following a link from
   another site is not sent back on the redirect, so ISDi showed its sign-in page instead.
