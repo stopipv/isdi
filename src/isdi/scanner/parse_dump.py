@@ -15,6 +15,14 @@ from rsonlite import simpleparse
 
 config = get_config()
 
+DEVINFO_REQUIRED_KEYS = (
+    "DeviceClass",
+    "ProductType",
+    "ModelNumber",
+    "RegionInfo",
+    "ProductVersion",
+)
+
 
 def complexparse(lines: list[str]) -> dict:
     """Binary search how much str can be parsed without error"""
@@ -776,13 +784,7 @@ class IosDump(PhoneDump):
 
         self.deviceinfo = {
             k: d["devinfo"].get(k, "")
-            for k in [
-                "DeviceClass",
-                "ProductType",
-                "ModelNumber",
-                "RegionInfo",
-                "ProductVersion",
-            ]
+            for k in DEVINFO_REQUIRED_KEYS
         }
         return self.appinfo, self.deviceinfo
 
