@@ -633,9 +633,10 @@ class AndroidScanner(AppScanner):
 class IosScanner(AppScanner):
     """Scanner for iOS devices using pymobiledevice3 (see isdi.scanner.ios_device)."""
 
-    def __init__(self):
+    def __init__(self, *, redact_dump_pii: bool = False):
         super().__init__("ios", cfg.IOS_CLI, cfg.IOS_CLI_ENV)
         self.tool = ios_device.get_tool(cfg)
+        self.redact_dump_pii = redact_dump_pii
 
     def devices(self) -> List[str]:
         """Serials of connected iOS devices that are ready to scan."""
@@ -673,7 +674,7 @@ class IosScanner(AppScanner):
         except ios_device.IosDeviceError as e:
             logging.error(f"iOS dump failed: {e}")
             return False
-        ios_device.write_dump(dumpf, dump)
+        ios_device.write_dump(dumpf, dump, redact_dump_pii=self.redact_dump_pii)
         self._dumped_at[serial] = time.time()
         return True
 

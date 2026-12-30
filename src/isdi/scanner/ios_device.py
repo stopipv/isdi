@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List, Optional, Sequence
 
 from isdi.scanner import runcmd
+from isdi.scanner.parse_dump import DEVINFO_REQUIRED_KEYS
 
 LIST_TIMEOUT = 30
 DUMP_TIMEOUT = 300
@@ -210,8 +211,10 @@ def get_tool(cfg):
     return IosLibrary()
 
 
-def write_dump(path: str, dump: Dict[str, Any]) -> None:
+def write_dump(path: str, dump: Dict[str, Any], *, redact_dump_pii: bool = False) -> None:
     """Write atomically so a reader never sees a half-written dump."""
+    if redact_dump_pii and isinstance(dump.get("devinfo"), dict):
+        dump = {**dump, "devinfo": {k: v for k, v in dump["devinfo"].items() if k in DEVINFO_REQUIRED_KEYS}}
     tmp = f"{path}.tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(dump, fh, sort_keys=True, indent=4, default=json_default, ensure_ascii=False)

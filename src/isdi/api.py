@@ -73,7 +73,8 @@ def _require_serial(serial: str) -> str:
 
 
 class Scanner:
-    def __init__(self, platform: str):
+    def __init__(self, platform: str, *, redact_dump_pii: bool = False):
+        # redact_dump_pii strips PII fields from on-disk iOS dumps
         normalized = platform.strip().lower() if isinstance(platform, str) else ""
         if normalized not in PLATFORMS:
             raise ValueError(
@@ -85,7 +86,8 @@ class Scanner:
             "ios": IosScanner,
             "test": TestScanner,
         }[self.platform]
-        self._scanner: AppScanner = scanner_cls()
+        kwargs = {"redact_dump_pii": redact_dump_pii} if self.platform == "ios" else {}
+        self._scanner: AppScanner = scanner_cls(**kwargs)
 
     def connected_devices(self) -> List[Device]:
         return [

@@ -98,6 +98,15 @@ def test_library_dump_matches_cli_format_and_parses(fake_device, tmp_path):
     data = json.loads(path.read_text())
     assert data["devinfo"]["ProximitySensorCalibration"] == {"$hex": "0102"}   # as pymobiledevice3 prints it
     assert data["devinfo"]["LastBackup"] == "2026-01-02T03:04:05"
+    assert data["devinfo"]["DeviceName"] == "Test iPhone"
+    redacted_path = tmp_path / "redacted_ios.json"
+    ios_device.write_dump(str(redacted_path), dump, redact_dump_pii=True)
+    redacted_devinfo = json.loads(redacted_path.read_text())["devinfo"]
+    assert redacted_devinfo == {
+        "DeviceClass": "iPhone",
+        "ProductType": "iPhone10,1",
+        "ProductVersion": "16.7.10",
+    }
     parsed = parse_dump.IosDump(str(path))
     assert "com.example.spy" in parsed.installed_apps()
     assert ("close", "UDID1") in fake_device
