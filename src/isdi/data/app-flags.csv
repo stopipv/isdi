@@ -102,6 +102,8 @@ app.gps_find_thisphone,playstore,dual-use,GPS find my love( phone)
 app.gpsme,playstore,dual-use,Family GPS tracker KidsControl
 app.joyne.joyne,appstore,dual-use,JoyneApp
 app.kc.circles,appstore,dual-use,KidsControl. Find my Phone
+app.kids360.ios.childMDM,appstore,dual-use,Alli360 by Kids360
+app.kids360.ios.parent,appstore,dual-use,Parental Control App Kids360
 app.kids360.parent,playstore,dual-use,Kids 360 – parental control & screen time limiter
 app.lifecircle,playstore,stalkerware,Secure Messenger and Family Locator - LifeCircle
 app.meurastreadordeveiculos,playstore,dual-use,My Vehicle Tracker
@@ -323,6 +325,7 @@ co.kidcasa.app,playstore,dual-use,Brightwheel - Classroom Management & Business 
 co.myki.android,playstore,dual-use,Myki: Offline Password Manager & Authenticator
 co.onsecondthought,playstore,dual-use,On Second Thought SMS
 co.plano,playstore,dual-use,Plano - Parental Control & Kids Screen Time App
+co.tacita.canary,appstore,dual-use,BrightCanary Parental Controls
 co.uk.create.solutions.printtextmessages,playstore,dual-use,Print Text Messages (Pro)
 co.uk.create.solutions.printtextmessagesfree,playstore,dual-use,Print Text Messages
 co.uk.trackyour.Track-Your-GPS-Tracker,appstore,dual-use,Track Your GPS GPRS Tracker
@@ -764,6 +767,7 @@ com.ants360.yicamera.international,playstore,dual-use,YI Home
 com.anuruk.phoneapp.babytracker,playstore,dual-use,Baby Tracker by SMS & GPS
 com.anuruk.phoneapp.babytrackerul,playstore,dual-use,Baby Tracker UL by SMS & GPS
 com.anycallrecorder,playstore,dual-use,Any Call Recorder
+com.anydesk.adcontrol.ad1,playstore,dual-use,AnyDesk Control Plugin (ad1)
 com.anydesk.anydeskandroid,playstore,dual-use,AnyDesk remote PC/Mac control
 com.aol.aoldatamask,playstore,dual-use,DataMask by AOL
 com.aorbegozo005.livetrack,playstore,dual-use,Live Tracking - Location tracker for people & GPS
@@ -795,6 +799,7 @@ com.app.realtimetracker,playstore,dual-use,Real Time GPS Tracker
 com.app.recorder,playstore,stalkerware,TrackMyPhones
 com.app.registrachiamata,playstore,dual-use,Call Recorder PRO
 com.app.remote_control,playstore,stalkerware,"XZBO,TrackSmart,TrackingSmart"
+com.app.seenlog,playstore,dual-use,SafeLog
 com.app.spy_call_recorder,playstore,stalkerware,TrackMyPhones
 com.app.studio.voicerecord,playstore,dual-use,Voice recorder
 com.app.studio.voicerecordpro,playstore,dual-use,Voice recorder pro
@@ -1005,6 +1010,8 @@ com.atxcap.spotted,playstore,dual-use,Spotted
 com.audio.call.record,playstore,dual-use,Audio Call Recorder
 com.audioRec,playstore,dual-use,AudioRec - Voice Recorder
 com.aulaonlinesmartcloud.android,playstore,dual-use,GOIP Cloud
+com.aura.parents,appstore,dual-use,Aura Parents: Kid Safety
+com.aura.suite,appstore,dual-use,Aura: Security & Protection
 com.aurigroup.txtifi,playstore,dual-use,"Txtifi - Text, Call, & Locate"
 com.austral.gpscartracker,playstore,dual-use,GPS Tracker Car TK SMS
 com.austral.gpscartracker.trial,playstore,dual-use,GPS Tracker Car TK SMS Free
@@ -1219,6 +1226,7 @@ com.bulgakov.controlphone,playstore,stalkerware,Control Phone
 com.bullguard.mobile.mobilesecurity,playstore,dual-use,Mobile Security and Antivirus
 com.bulutfilo,playstore,dual-use,Cloud Fleet and Vehicle Tracking
 com.bunjongy.myfamilylocations,playstore,dual-use,GPS Locator
+com.burbn.instagram,appstore,dual-use,Instagram
 com.bustedbooks.spy,appstore,dual-use,Catch Your Cheating Spouse! A Step-by-Step How To Spy and Phone Tracker Guide
 com.busywww.cameraremote,playstore,dual-use,Camera Remote
 com.busywww.cameraremotebluetooth,playstore,dual-use,Camera Remote Bluetooth
@@ -1359,6 +1367,7 @@ com.captain.callrecorder,playstore,dual-use,Call Recorder & Auto Recorder
 com.careapps.locate,playstore,dual-use,Locate : Family Locator - GPS Tracker
 com.careu.android,playstore,dual-use,CareU - Family Locator
 com.carewhereapp,appstore,dual-use,CareWhere
+com.carriez.flutter_hbb,playstore,dual-use,RustDesk
 com.carrotrocket.geozilla,appstore,dual-use,GeoZilla Find My Phone Tracker
 com.cartrack.delivery,playstore,dual-use,Cartrack Delivery
 com.cartrack.fleet,playstore,dual-use,Cartrack
@@ -1387,6 +1396,7 @@ com.chamberlain.android.liftmaster.myq,playstore,dual-use,MyQ Garage & Access Co
 com.chamberlain.myq.chamberlain,playstore,dual-use,MyQ Smart Garage Control
 com.changegps.locationapp,appstore,dual-use,GPS App!
 com.chaoqi.spyapp,playstore,stalkerware,Spylix
+com.chatwithparents.ios,appstore,dual-use,Pingo by Findmykids
 com.cheek_check.cheekcheckv2,playstore,dual-use,Cheek Check
 com.cheniguertsgo.callrecorder,playstore,dual-use,Hidden Auto Call Recorder
 com.cherinbo.callrecorder,playstore,dual-use,Call Recorder ACR: Record both sides voice clearly
@@ -1418,7 +1428,13 @@ com.classroomspy,playstore,dual-use,Classroom Spy
 com.cldprotect,playstore,stalkerware,SpyHuman
 com.clearsoft.esdiac.ng,playstore,dual-use,Esdiac Nigeria
 com.clearsoft.esdiac1,playstore,dual-use,Esdiac Mobile
+com.clevguard.KidsGuardforChildren,playstore,dual-use,KidsGuard for Safe Children
 com.clevguard.kidsguard.parent,playstore,dual-use,KidsGuard
+com.clevguard.kidsguardforwa,playstore,dual-use,KidsGuard for Chat App
+com.clevguard.kidsguardpro,appstore,dual-use,KidsGuard Pro-Parental Control
+com.clevguard.kidsguardpro.parent,playstore,dual-use,KidsGuard Pro-Phone Monitoring
+com.clevguard.lastseen.tracker,playstore,dual-use,WspSeen: Last Seen & Online
+com.clevguard.tgseen.tracker,playstore,dual-use,Last Seen on Telegram - TGSeen
 com.click.and.share,playstore,dual-use,Share Gps Location Fast & Free
 com.clickapoint,playstore,dual-use,clickApoint
 com.clickride.user,playstore,dual-use,Click Taxi | Book ride now
@@ -1477,6 +1493,9 @@ com.cosmicai.smsgateway,playstore,dual-use,SMS Gateway Local
 com.counter.pedometer.step.tracker.walk.map.brisk,playstore,dual-use,Step Pedometer: GPS Tracker
 com.counterpoint.dondeesta,playstore,dual-use,dondeEsta (SMS version)
 com.counterpoint.kinlocate,playstore,dual-use,dondeEsta Family Locator
+com.covenanteyes.Victory,appstore,dual-use,Victory by Covenant Eyes
+com.covenanteyes.androidservice,playstore,dual-use,Victory Shield
+com.covenanteyes.victoryandroid,playstore,dual-use,Victory by Covenant Eyes
 com.covertgpstracker,playstore,dual-use,Covert GPS Tracker
 com.cozi.icozi-free,appstore,dual-use,Cozi - Shared calendar & lists
 com.cpmobilegame.enamecard,playstore,dual-use,My eNamecard
@@ -2035,6 +2054,9 @@ com.fitech.kifi,playstore,dual-use,KiFi - Keep it Forget it
 com.fizujani.callrecordernew,playstore,dual-use,Automatic Call Recorder 2017
 com.fjordsoft.kinfamily,playstore,dual-use,Kin - find my family and friends
 com.fjsoft.myphoneexplorer.client,playstore,dual-use,MyPhoneExplorer Client
+com.flashget.finder,playstore,dual-use,FlashGet Finder: Phone Tracker
+com.flashget.kidsafe,appstore,dual-use,FlashGet Kidsafe
+com.flashget.parentalcontrol,playstore,dual-use,FlashGet Kids: Parental Control
 com.flashlight.gpstrackviewer,playstore,dual-use,GPS Track Viewer
 com.flashlight.lite.gps.logger,playstore,dual-use,Ultra GPS Logger Lite
 com.flashlight.ultra.gps.broadcast,playstore,dual-use,UGL Broadcast Plug-in
@@ -2199,6 +2221,7 @@ com.ford.remoteaccess,playstore,dual-use,Ford Remote Access
 com.forfa.android.smschildlocator,playstore,dual-use,SMS Child Locator
 com.forfa.android.smschildlocatorserver,playstore,dual-use,SMS Child Locator Server
 com.forler.j_style,playstore,dual-use,Sports+
+com.fortunex.limited.eyeZy,appstore,dual-use,Findio - GPS Phone Tracker
 com.fortyeight.developers.call.recorder,playstore,dual-use,Automatic Call Recorder
 com.forwen.kineye,appstore,dual-use,"KinEye – Find my Family, Friends"
 com.fourcs.gts,playstore,dual-use,4CS GPS Tracking System
@@ -2272,6 +2295,8 @@ com.fw.gps.yiwenneutral,playstore,dual-use,YiTracker
 com.fw.gtrack3g,playstore,dual-use,GTRACK
 com.fw.yue,playstore,dual-use,YUE Tracker
 com.fzvsdrtb.qamlhxri,playstore,stalkerware,BrunoEspiao
+com.gabbwireless.myGabbApp,appstore,dual-use,MyGabb
+com.gabbwireless.mygabb,playstore,dual-use,MyGabb
 com.galaxyapps.routefinder,playstore,dual-use,Route Finder
 com.gallerylocklite.vlocker,playstore,dual-use,الخزنة:اخفاء الصور والفيديو
 com.gallopdev.friendslatitude,playstore,dual-use,Friend's Latitude for Facebook
@@ -2286,6 +2311,8 @@ com.gapp.callrecord,playstore,dual-use,All Call Recorder - Automatic
 com.gapp.callrecorder,playstore,dual-use,Call Recorder
 com.gapp.callrecordpro,playstore,dual-use,Automatic Call Recorder Pro
 com.gapptech.allcallrecord,playstore,dual-use,Automatic Call Recorder
+com.garmin.android.apps.connectmobile,playstore,dual-use,Garmin Connect™
+com.garmin.connect.mobile,appstore,dual-use,Garmin Connect™
 com.garryzon.tracker,playstore,dual-use,Family Locator - GPS Tracker
 com.gaurawjpys.callrecorder,playstore,dual-use,Automatic Call Recorder
 com.gawk.smsforwarder,playstore,dual-use,Automatically forward SMS to your PC/phone
@@ -2377,12 +2404,14 @@ com.goodhealthltd.romantictextmessages,playstore,dual-use,Romantic Text Messages
 com.goodhealthltd.sweettextmessages,playstore,dual-use,Sweet Text Messages
 com.goodpuppy.cbes,playstore,dual-use,GOOD PUPPY Children Behavioral System Catalog
 com.google.FamilyLink,appstore,dual-use,Google Family Link for parents
+com.google.Maps,appstore,dual-use,Google Maps
 com.google.TrustedContacts,appstore,dual-use,Trusted Contacts
 com.google.android.apps.adm,playstore,dual-use,Find My Device
 com.google.android.apps.cloudconsole,playstore,dual-use,Google Cloud Console
 com.google.android.apps.emergencyassist,playstore,dual-use,Trusted Contacts
 com.google.android.apps.kids.familylink,playstore,dual-use,Google Family Link
 com.google.android.apps.kids.familylinkhelper,playstore,dual-use,Google Family Link for children & teens
+com.google.android.apps.maps,playstore,dual-use,Google Maps
 com.google.android.apps.pixelmigrate,playstore,dual-use,Data Transfer Tool
 com.google.android.apps.subscriptions.red,playstore,dual-use,Google One
 com.google.android.bacfup,playstore,stalkerware,"Kurulum,Bakuf,Clues,IZSpy,IzKid,ESpy"
@@ -2395,6 +2424,8 @@ com.goozix.antisocial_pair,playstore,dual-use,AntiSocial Parental Control
 com.gorapp.smsplus,playstore,dual-use,My Sms
 com.goryf.android,playstore,dual-use,"Find My Friends, Find My Family, Kids Safely - RYF"
 com.gotechgo.autocallrecorder2018,playstore,dual-use,Auto Call Recorder 2018
+com.goto.gotoresolve.customer,appstore,dual-use,GoTo Resolve
+com.goto.resolve.customer,playstore,dual-use,GoTo Resolve Customer
 com.gp2mv3.find,playstore,dual-use,Find My Phone
 com.gpease.one,playstore,dual-use,GPeaSe GPS Tracker
 com.gpease.one.hidden,playstore,dual-use,GPeaSe Hidden GPS Tracker
@@ -2465,6 +2496,7 @@ com.greenchills.calllogmonitor,playstore,dual-use,"Call Log Monitor, Call Histor
 com.greenchills.superbackup,playstore,dual-use,"SMS, Call - XML, PDF, CSV(Super Backup & Restore)"
 com.greendevteam.callrecordapp.hiddencall,playstore,dual-use,Auto Phone Call Recorder
 com.greenflowsolutions.gemote,playstore,dual-use,Gemote - Samsung remote
+com.greenlight,appstore,dual-use,Greenlight: For Families
 com.grepix.driverapp,playstore,dual-use,Bid n Ride
 com.grepix.hireme_partner,playstore,dual-use,OnDemand Partner App
 com.grepix.hireme_services,playstore,dual-use,OnDemand Services App
@@ -2487,6 +2519,7 @@ com.guest,offstore,stalkerware,System Service
 com.guestu.sbithotelgroup,playstore,dual-use,Sbit Hotels
 com.guidewithme.croatia,playstore,dual-use,✈ Croatia Travel Guide Offline
 com.guidewithme.south.africa,playstore,dual-use,✈ South Africa Travel Guide Of
+com.guideyy.position,appstore,dual-use,MyCircle: GPS Location Tracker
 com.gurtam.gps_trace_orange,playstore,dual-use,GPS-Trace
 com.gurtam.local_logistics,playstore,dual-use,Logistics Local
 com.gurtam.wialon_local_1504,playstore,dual-use,Wialon Local
@@ -2682,6 +2715,7 @@ com.innovativetechnology.automatic.call.recorder,playstore,dual-use,Automatic Ca
 com.inshaalah.trackierssfd,playstore,dual-use,tracker for whats online monitor App
 com.inshaapps.org.findmylostphone,playstore,dual-use,Find My Lost Phone-Location Trace App
 com.insta-mapper.gpstracker,appstore,dual-use,GPS Tracker
+com.instagram.android,playstore,dual-use,Instagram
 com.integer.eaglesecurity_free,playstore,dual-use,EAGLE Security FREE
 com.integratedapps.familylink,playstore,dual-use,Family Link: Find My Phone: GPS Tracker & Locator
 com.intellectuallabs.mobiletracker,playstore,dual-use,Anti theft: Mobile tracker
@@ -2815,6 +2849,7 @@ com.k9.callrecorderpro,playstore,dual-use,Call Recorder Pro
 com.kaantas.callrecorderpro,playstore,dual-use,Automatic Calls Recorder Pro
 com.kabhos.android.apps.knowmylocation,playstore,dual-use,Wherez U - Location Finder
 com.kakatu.launcher,playstore,dual-use,Kakatu - Parental Control
+com.kalavision.alfred,appstore,dual-use,Alfred Camera: Home Security
 com.kalesoft.imeiphoneinfo,playstore,dual-use,IMEI / Phone Info Tool
 com.kalogames.AutoCallRecorderPro,playstore,dual-use,Auto Call Recorder Pro
 com.kami.autorecoder,playstore,dual-use,Auto Call Recorder 2021 Voice Recorder
@@ -2870,6 +2905,7 @@ com.kidgy.android,playstore,dual-use,Kidgy - Parental control & Family Locator A
 com.kidrroider.kid.marathon.race,playstore,dual-use,Kids Marathon Race - Offroad Tracks
 com.kids.pro,playstore,stalkerware,"ClevGuard,KidsGuard"
 com.kids.whatsapp,playstore,stalkerware,"ClevGuard,KidsGuard"
+com.kidsguardchildren.parentalcontrol,appstore,dual-use,Parental Control App: FamiCare
 com.kidshandprint.sunriseandsunsettimespro,playstore,dual-use,Sunrise Sunset Calculator Pro
 com.kidslauncher,playstore,dual-use,Kids Launcher - Parental Control and Kids Mode
 com.kidslauncher.remote,playstore,dual-use,Kids Launcher Remote
@@ -2903,6 +2939,7 @@ com.koruyza.callrecorder,playstore,dual-use,Call Recorder Koruyza
 com.koshambi.dev,playstore,dual-use,Koshambi GPS Tracker
 com.kounosoft.findmyphone,playstore,dual-use,Find! My Phone
 com.koushikdutta.backup,playstore,dual-use,Helium - App Sync and Backup
+com.koushikdutta.vysor,playstore,dual-use,Vysor
 com.kp.wonlinewatcher,playstore,dual-use,Family track - Online & Last Seen Watcher
 com.kratosle.myloc,playstore,dual-use,Location Tracker - MyLoc :  Track friends & family
 com.kratosle.mylocmini,playstore,dual-use,Location Tracker - Joy : Track friends & family
@@ -2910,6 +2947,7 @@ com.krd.audiorecorder,playstore,dual-use,Audio Recorder and Call Recorder - Free
 com.krishinfotup.Mobile_Missing,playstore,dual-use,Mobile Missing ( TAMRRA )
 com.kristofjannes.sensorsense,playstore,dual-use,Sensor Sense ⏱️
 com.kromtech.atmm,playstore,dual-use,Track My Mac
+com.ks.waseener,appstore,dual-use,SeenLog: Activity Tracker
 com.kts.hidden.recorder,playstore,dual-use,Hidden video recorder (HVR)
 com.kunalapps.callcube,playstore,dual-use,Call Cube : a automatic Call Recorder
 com.kvapps.callrecorder,playstore,dual-use,Call Recorder Pro
@@ -2967,6 +3005,7 @@ com.life360.safetymap,appstore,dual-use,"Find My Family, Friends, Phone"
 com.life4fun.automatic.call.recorder,playstore,dual-use,Automatic Call Recorder
 com.lifedbuzz.multiautocallrecorderpro,playstore,dual-use,Multi Auto Call Recorder Pro
 com.lifedbuzz.topautocallrecorderplushq,playstore,dual-use,Top Auto Call Recorder Plus HQ
+com.lifeshare.app,playstore,dual-use,LifeShare: Family & Friends
 com.lifesigns,playstore,dual-use,LifeSign: Family Tracker - Share GPS Location
 com.lifetrons.lifetrons.app,playstore,dual-use,Lifetrons
 com.lifewaresolutions.TrackKit,appstore,dual-use,Track Kit - GPS Tracker with offline maps
@@ -3038,6 +3077,7 @@ com.locosys.tracker.rt6517,playstore,dual-use,LOCOSYS RT-6517 SMS-Tracker
 com.logalyzer,playstore,dual-use,Logalyzer
 com.logdog.websecurity,appstore,dual-use,LogDog – Mobile Security
 com.logmein.ignitionpro.android,playstore,dual-use,LogMeIn
+com.logmein.rescuemobile,playstore,dual-use,LogMeIn Rescue Customer
 com.logsat.familytracker,appstore,dual-use,Family Tracker
 com.logsat.familytrackeripad,appstore,dual-use,Family Tracker for iPad
 com.logsat.familytrackerlite,appstore,dual-use,Family Tracker Lite
@@ -3737,6 +3777,7 @@ com.perspective.Blue-Iris,appstore,dual-use,Blue Iris
 com.perucabs.ordersapp,playstore,dual-use,Peru Cabs
 com.pgdigital.playgroundos,playstore,dual-use,PLAYGround OS Tablet Kids App
 com.pgp.mail,playstore,dual-use,PGP Mail
+com.philandro.anydesk,appstore,dual-use,AnyDesk
 com.phn.detmon,playstore,dual-use,Phone Tracer
 com.phone.call.recorder,playstore,dual-use,Phone Call Recorder
 com.phone.clone.easy.data.transfer.smart.share,playstore,dual-use,Phone Clone: Easy Data Transfer  with Smart share
@@ -3913,6 +3954,7 @@ com.quick18.sagamorespring,playstore,dual-use,Sagamore Spring Golf Club
 com.quick18.woodwind,playstore,dual-use,Wood Wind Golf Club
 com.qustodio.family.parental.control.app.screentime,playstore,dual-use,Qustodio Parental Control & Screen Time App
 com.qustodio.mdm.app.family.pro,appstore,dual-use,Qustodio Parental Control
+com.qustodio.par.qustodio-family-parental-control-app,appstore,dual-use,Qustodio Parental Control App
 com.qustodio.qustodioapp,playstore,dual-use,Qustodio Parental Control
 com.qvota.client,playstore,dual-use,Taxi QVOTA 840
 com.qwertyuiop.asdfghjkl,offstore,stalkerware,"OneSpy (Other names: OneMonitar, OneSpy, ChyldMonitor)"
@@ -4114,10 +4156,16 @@ com.samsofttech.liza,playstore,dual-use,Call recorder Hide App New 2018
 com.samsung.android.familyctrl,playstore,dual-use,Samsung Marshmallow
 com.samsung.android.galaxycontinuity,playstore,dual-use,Samsung Flow
 com.sanatteknoloji.mygps,playstore,dual-use,MyGPS Vehicle Tracking Software
+com.sand.aircast,playstore,dual-use,AirDroid Cast
 com.sand.airdroid,playstore,dual-use,AirDroid: Remote access & File
 com.sand.airmirror,playstore,dual-use,AirMirror: Remote support & Remote control devices
+com.sand.remotesupportaddon,playstore,dual-use,AirDroid Control Add-on
 com.sandbox.Sandbox,appstore,dual-use,brightwheel - Early Education
 com.sandboxx.android,playstore,dual-use,Sandboxx
+com.sandstudio.airdroid.iphone,appstore,dual-use,AirDroid - File Transfer&Share
+com.sandstudio.cp-castsource,appstore,dual-use,AirDroid Cast
+com.sandstudio.cp-parent,appstore,dual-use,Parental Control App: AirDroid
+com.sandstudio.kid-agent,appstore,dual-use,AirDroid Kids - Screen Time
 com.sandy.callrecorder,playstore,dual-use,"Call Recorder Pro - Record, Hide, Upload"
 com.sanren.streetscape.google,playstore,dual-use,Live Earth Map- Street View 3D
 com.santaclausapps.santatracker,playstore,dual-use,Santa Tracker - Where is Santa
@@ -4342,6 +4390,7 @@ com.smsync.app,playstore,dual-use,SMS Sync
 com.smutyh.klogd,playstore,dual-use,Mobile Cell Tracked
 com.snapcallrecorder,playstore,dual-use,Snap Call Recorder
 com.snapch.monabcab,offstore,stalkerware,"EasyPhoneTrack (Other names: EasyPhoneTrack, Ppapp)"
+com.snapchat.android,playstore,dual-use,Snapchat
 com.snapchat.trmonap,offstore,stalkerware,"EasyPhoneTrack (Other names: EasyPhoneTrack, Ppapp)"
 com.snorkaha.otw,playstore,dual-use,On The Way
 com.snostorm.logotipo.cheat_master,playstore,dual-use,Cheat Master
@@ -4407,6 +4456,8 @@ com.sphones.freesmstracker,playstore,dual-use,Free SMS Tracker
 com.spinoco.sms.gateway,playstore,dual-use,Spinoco SMS Gateway
 com.spireon.kahu,playstore,dual-use,LoJack Kahu
 com.spirit.safemily,appstore,dual-use,Safemily - Family GPS Locator
+com.splashtop.sos,playstore,dual-use,Splashtop SOS
+com.splashtop.streamer.csrs,playstore,dual-use,Splashtop Streamer
 com.splunk.lostphonetracker,playstore,dual-use,Lost Phone Tracker
 com.spoten,appstore,dual-use,Spoten Phone Location Tracker
 com.spottydog.tt,playstore,dual-use,TruckerTimer
@@ -4456,6 +4507,7 @@ com.stoneappsstudio.lcd.remote.control.prank,playstore,dual-use,LCD Remote Contr
 com.stopanikmobilegpsclient.android,playstore,dual-use,GPS Tracking System
 com.stracker.app,playstore,dual-use,STracker
 com.strava,playstore,dual-use,"Strava: Track Running, Cycling & Swimming"
+com.strava.stravaride,appstore,dual-use,"Strava: Run, Bike, Walk"
 com.streamax.ceibaiilite,playstore,dual-use,KAPOK
 com.strike.strikegps,appstore,dual-use,Strike Tracking
 com.striketracking.strikealpha,appstore,dual-use,Strike Alpha GPS Tracking
@@ -4553,7 +4605,9 @@ com.teamrescue.notifysend,playstore,dual-use,Transfer notification contents to o
 com.teamruscenter.allcallrecorder,playstore,dual-use,Supper Call Recorder Pro: Record Messenger Calls
 com.teamruscenter.call.dial.recorder.autocallrecorder,playstore,dual-use,ACR Dialer - Auto Call Recorder Pro
 com.teamviewer.host.market,playstore,dual-use,TeamViewer Host
+com.teamviewer.quicksupport.market,playstore,dual-use,TeamViewer QuickSupport
 com.teamviewer.teamviewer.market.mobile,playstore,dual-use,TeamViewer for Remote Control
+com.teamviewer.teamviewerQS,appstore,dual-use,TeamViewer QuickSupport
 com.techbrains.spyprank,playstore,dual-use,Spy Genie
 com.techcible.mobile_tracker,playstore,dual-use,"MobileTracker - Track, Locate or Find Your Mobile"
 com.techhgeeks.messenger,playstore,dual-use,Forced Pair
@@ -4668,6 +4722,7 @@ com.tmc.Audiorecording,playstore,dual-use,Audio Recording call 2017
 com.tmd,playstore,dual-use,Amber Alert GPS Teen
 com.tmnlab.autoresponder,playstore,dual-use,Auto SMS Lite(Autoresponder)
 com.tmobile.diary,playstore,dual-use,"Diary with lock - Journal, Mood Tracker"
+com.tmobile.familycontrols,playstore,dual-use,T-Mobile FamilyMode
 com.tmobile.syncuptag,playstore,dual-use,SyncUP TRACKER
 com.tmobile.tct,playstore,dual-use,T-Mobile Content Transfer
 com.tmsappslab.phonecallrecorder,playstore,dual-use,Phone Call Recorder
@@ -5144,6 +5199,7 @@ com.x.srihome,playstore,dual-use,SriHome
 com.xarisa.familytracker,appstore,dual-use,iTracker: Find Family & Friend
 com.xatash.linquet,appstore,dual-use,Linquet AntiLoss: Phone & Keys
 com.xbluefox.gps,playstore,dual-use,Family Locator - GPS Tracker
+com.xfinity.digitalhome,playstore,dual-use,Xfinity
 com.xforce.v5.xdvpro,playstore,dual-use,XDV PRO
 com.xhunter.client,playstore,stalkerware,xHunter
 com.xiongmai.XMeye,appstore,dual-use,XMEye
@@ -5186,6 +5242,7 @@ com.youness2017.callrecorderpro,playstore,dual-use,Call Recording HD
 com.younessbinina.callrecorderpro,playstore,dual-use,Auto Call Recorder Pro
 com.your-apps.lemontrack,appstore,dual-use,lemontrack - share your location with friends
 com.yourcallrecorder.paid,playstore,dual-use,Your Call Recorder - YCR Pro
+com.yourcompany.CEBrowser,appstore,dual-use,Victory Shield
 com.yourcompany.GPSChaser,appstore,dual-use,GPS Chaser
 com.yourcompany.IPCam,appstore,dual-use,IP Cam
 com.yourcompany.Private-I,appstore,dual-use,GPS Thief Tracker -- Private-I
@@ -5242,6 +5299,7 @@ com.zmapp.fwatch.sbw,playstore,dual-use,SBW
 com.zoemob.Family-Safety,appstore,dual-use,ZoeMob Family Assistant
 com.zoemob.gpstracking,playstore,dual-use,Family Locator & GPS Tracker
 com.zohalappsautomatic.callrecordapppro,playstore,dual-use,Record Hidden Phone calls 2017
+com.zoho.assist.agent,playstore,dual-use,Zoho Assist - Customer
 com.zoho.campaigns,playstore,dual-use,Zoho Campaigns - Email Marketing
 com.zoho.riq.ltagent,playstore,dual-use,RIQ LT Agent
 com.zoogaru.android.GeoTracker,playstore,dual-use,Geo Tracker - GPS Tracker SMS
@@ -5549,6 +5607,7 @@ io.opendoors.backup,playstore,dual-use,Backup24
 io.shieldren.parent,playstore,dual-use,Shieldren for parents
 io.singulart.safe,playstore,dual-use,"Find my Family - Kids, Phone Locator & GPS Tracker"
 io.singulart.safecontrol,appstore,dual-use,Find My Family & Phone Locator
+io.vysor.app,appstore,dual-use,Vysor
 io.whoisit.who,playstore,dual-use,Who - Call Recorder
 iplay.mobiletracker.location.livemap,playstore,dual-use,Family Locator on Map - GPS Phone Tracker
 iqual.calculadora.pro,playstore,stalkerware,SpyMasterPro
@@ -5562,6 +5621,7 @@ it.extremesoftware.gpstracker_familylocator,playstore,dual-use,Extreme Locator -
 it.fatbrain.lastmessage,playstore,dual-use,Last Message
 it.macnil.remoteangelfleetapp,playstore,dual-use,Remote Angel Fleet
 it.mobilelabs.placetrack,playstore,dual-use,PlaceTrack - Find my Friends
+it.nanosystems.supremo.host,playstore,dual-use,Supremo Mobile Assist
 it.phinazium,playstore,dual-use,Sms Tools - All in one
 it.purplepixel.wearbuddy,playstore,dual-use,Wear Buddy
 it.saccomandi.XPhoneRec,playstore,dual-use,Phone call recorder
@@ -5639,6 +5699,7 @@ lom.car.tracker,playstore,dual-use,Car & Bike GPS Tracking System
 lookOut.Secure,playstore,stalkerware,"MobiStealth,Stealthcell"
 lost.phone.my.phone.finder.device.tracker,playstore,dual-use,Lost Phone Tracker – Find My Lost Device
 lovetere.remotephone,playstore,dual-use,Remote Phone
+ltd.love8.couples.relationship,appstore,dual-use,Love8 - App for Couples
 lv.failiem,playstore,dual-use,"File Backup, Sync & storage"
 lvc.pro.com.callrecorderwadood,playstore,dual-use,PRO Call Recorder
 m.mob.control,playstore,stalkerware,"MobileTrackerFree,MonitorLoverman,MTrack,CellTracker,TrackMobil"
@@ -5892,6 +5953,7 @@ no.henrikvs.trackloc,playstore,dual-use,TrackLoc Pro
 no.henrikvs.trackloc.free,playstore,dual-use,TrackLoc - SMS Phone Tracker
 no.touch.recorderpro,playstore,dual-use,Call Recorder Pro
 no.uia.android.backupcontacts,playstore,dual-use,Backup Contacts
+nov.Lacshare,appstore,dual-use,LifeShare: Family & Friends
 nram.n.nram.com.testgetloctoin,playstore,dual-use,Find My Phone
 nram.n.nram.com.trackmymobile,playstore,dual-use,Find  my phone 2
 ns.antapp.module,playstore,stalkerware,NeoSpy
@@ -5938,6 +6000,7 @@ org.gtmedia.seekdroid,playstore,dual-use,SeekDroid: Find My Phone
 org.hidden.accutracker,playstore,dual-use,Hidden GPS Tracker
 org.i2e.sos,playstore,dual-use,SOS My Location - GPS Tracker
 org.infobip.sms.monitoring.android,playstore,dual-use,SMS Monitoring
+org.kde.kdeconnect,appstore,dual-use,KDE Connect
 org.kde.kdeconnect_tp,playstore,dual-use,KDE Connect
 org.kidsemail.kidsemail1,playstore,dual-use,Kids Email - Email for Kids!
 org.lds.ldstools,playstore,dual-use,LDS Tools
@@ -6295,6 +6358,7 @@ us.AutomaticCallRecorder.autorecordphonecalls.phonerecording.callrecordingapp,pl
 us.FamilyTracking.FamilyLocator,playstore,dual-use,Locate Family Members
 us.abaq.myGeoTracking-Agent,appstore,dual-use,myGeoTracking Agent
 us.bark.Bark-iOS-Child2,appstore,dual-use,Bark Kids
+us.bark.barkconnectiosapp,appstore,dual-use,Bark - Parental Controls
 us.capturevideo.screenrecorder,playstore,dual-use,NO-ROOT Record Screen to Video
 us.cell.tracker.kids.locator,playstore,dual-use,Cell Tracker Kids
 us.com.cheating.spouse,playstore,dual-use,Cheating Spouse
