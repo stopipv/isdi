@@ -188,8 +188,22 @@ to the application. I don't know how to get install date, resource usage, etc.
 (Any help will be greatly welcomed.)
 
 
+## Python API
+
+External tools that embed ISDi (such as Sherloc) should import from `isdi.api` instead of internal `isdi.scanner` or `isdi.web` modules:
+
+```python
+from isdi import api as isdi_api
+
+scanner = isdi_api.Scanner("android")  # "android", "ios", or "test"
+serial = scanner.ready_devices()[0].serial
+result = scanner.scan(serial)
+```
+
+See [src/isdi/api.py](src/isdi/api.py) for additional methods & usage.
 ## Code Structure  
 
+- **`src/isdi/api.py`** - Python API for external tools
 - **`src/isdi/scanner/`** - Core scanning logic
   - `parse_dump.py` - Parses device dumps (Android/iOS)
   - `android_permissions.py` - Android permission analysis
