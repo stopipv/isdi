@@ -22,7 +22,7 @@ config = get_config()
 # Load blocklist using lightweight DataFrame
 try:
     APP_FLAGS = (
-        LightDataFrame.read_csv(config.APP_FLAGS_FILE, encoding="latin1")
+        LightDataFrame.read_csv(config.APP_FLAGS_FILE, encoding="utf-8")
         .fillna(
             {
                 "title": "",
@@ -40,8 +40,26 @@ except FileNotFoundError as e:
     exit(0)
 
 SPY_REGEX = {
-    "pos": re.compile(r"(?i)(spy|track|keylog|cheating)"),
-    "neg": re.compile(r"(?i)(anti.*(spy|track|keylog)|(spy|track|keylog).*remov[ea])"),
+    "pos": re.compile(
+        r"(?i)("
+        r"spy|track|keylog|cheating"
+        r"|(parent(al)?|child|kid|teen|family|spouse|gps|phone).?(monitor|control|safety|locat|find)"
+        r"|find.?my.?(phone|kid|child|family|friend|device)"
+        r"|(call|phone).?record"
+        r"|(sms|text|call).?(forward|monitor|log)"
+        r"|anti.?theft"
+        r")"
+    ),
+    "neg": re.compile(
+        r"(?i)("
+        r"anti(?!.?theft).*(spy|track|keylog)"
+        r"|(spy|track|keylog).*remov[ea]"
+        r"|^com\.apple\.dockkit\.TrackingUIService$"
+        r"|^com\.apple\.FCAuthenticationUI$"
+        r"|^com\.apple\.icloud\.FindMyDevice\.FindMyExtensionContainer$"
+        r"|^com\.android\.calllogbackup$"
+        r")"
+    ),
 }
 
 
@@ -248,6 +266,8 @@ def app_title_and_flag(apps_list, offstore_apps=None, system_apps=None):
 
     # Regex-based flagging
     for appid, app_data in result_dict.items():
+        if SPY_REGEX["neg"].search(appid):
+            continue
         is_spy = _regex_blocklist(appid) or _regex_blocklist(app_data.get("title", ""))
         if is_spy and "regex-spy" not in app_data["flags"]:
             app_data["flags"].append("regex-spy")
