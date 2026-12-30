@@ -40,8 +40,24 @@ except FileNotFoundError as e:
     exit(0)
 
 SPY_REGEX = {
-    "pos": re.compile(r"(?i)(spy|track|keylog|cheating)"),
-    "neg": re.compile(r"(?i)(anti.*(spy|track|keylog)|(spy|track|keylog).*remov[ea])"),
+    "pos": re.compile(
+        r"(?i)("
+        r"spy|track|keylog|cheating"
+        r"|(parent(al)?|child|kid|teen|family|spouse|gps|phone).?(monitor|control|safety|locat|find)"
+        r"|find.?my.?(phone|kid|child|family|friend|device)"
+        r"|(call|phone).?record"
+        r"|(sms|text|call).?(forward|monitor|log)"
+        r"|anti.?theft"
+        r")"
+    ),
+    "neg": re.compile(
+        r"(?i)("
+        r"anti(?!.?theft).*(spy|track|keylog)"
+        r"|(spy|track|keylog).*remov[ea]"
+        r"|^com\.apple\.dockkit\.TrackingUIService$"
+        r"|^com\.android\.calllogbackup$"
+        r")"
+    ),
 }
 
 
