@@ -22,7 +22,7 @@ config = get_config()
 # Load blocklist using lightweight DataFrame
 try:
     APP_FLAGS = (
-        LightDataFrame.read_csv(config.APP_FLAGS_FILE, encoding="latin1")
+        LightDataFrame.read_csv(config.APP_FLAGS_FILE, encoding="utf-8")
         .fillna(
             {
                 "title": "",
