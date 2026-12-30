@@ -400,14 +400,14 @@ class AppScanner:
         offstore = self.get_offstore_apps(serialno)
         system = self.get_system_apps(serialno)
 
+        titles = self.app_titles(serialno, list(installed_apps))
+
         # Get app flags from blocklist
         flagged_apps = blocklist.app_title_and_flag(
-            [{"appId": appid} for appid in installed_apps],
+            [{"appId": appid, "title": titles.get(appid, "")} for appid in installed_apps],
             offstore_apps=offstore,
             system_apps=system,
         )
-
-        titles = self.app_titles(serialno, list(installed_apps))
 
         # Convert to dict with appId as key
         result = {}

@@ -55,6 +55,8 @@ SPY_REGEX = {
         r"anti(?!.?theft).*(spy|track|keylog)"
         r"|(spy|track|keylog).*remov[ea]"
         r"|^com\.apple\.dockkit\.TrackingUIService$"
+        r"|^com\.apple\.FCAuthenticationUI$"
+        r"|^com\.apple\.icloud\.FindMyDevice\.FindMyExtensionContainer$"
         r"|^com\.android\.calllogbackup$"
         r")"
     ),
@@ -264,6 +266,8 @@ def app_title_and_flag(apps_list, offstore_apps=None, system_apps=None):
 
     # Regex-based flagging
     for appid, app_data in result_dict.items():
+        if SPY_REGEX["neg"].search(appid):
+            continue
         is_spy = _regex_blocklist(appid) or _regex_blocklist(app_data.get("title", ""))
         if is_spy and "regex-spy" not in app_data["flags"]:
             app_data["flags"].append("regex-spy")
