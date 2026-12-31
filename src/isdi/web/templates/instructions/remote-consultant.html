@@ -7,7 +7,7 @@
 
 <h4>Terminology</h4>
 <ul>
-  <li><b>Remote clinic box:</b> the small Intel computer at the partner office that the phone is plugged into. It has no screen. It runs ISDi and PhoneView.</li>
+  <li><b>Remote clinic box:</b> the computer at the partner office that can run ISDi and PhoneView. The client's phone is plugged into this box.</li>
   <li><b>Consultant computer:</b> this could be a shared laptop at the tech clinic that consultants use or the consultant's personal computer.</li>
   <li><b>Consultant:</b> the expert at the tech clinic. They use their own computer, signed in to the tailnet.</li>
   <li><b>Victim service provider (VSP):</b> an organization that provides case management and advocacy services to survivors. MTC plans to mail remote clinic boxes to some of our partners.</li>
@@ -171,7 +171,7 @@ ssh clinic@&lt;box&gt;
 tmux                    # keeps ISDi running if SSH drops
 isdi run --no-browser</code></pre>
       </li>
-      <li>MTC: the box starts ISDi one hour before a scheduled consultation. It emails you the link, with the subject "Clinic session link". Do not forward the email. If you don't get an email, follow the General steps, but run <code>clinic-session</code> instead of <code>isdi run --no-browser</code>.</li>
+      <li>MTC: the box starts ISDi one hour before a scheduled consultation. It emails you the link, with the subject "Clinic session link". Do not forward the email. If you don't get an email, follow the General steps, but run <code>clinic-session</code> instead of <code>isdi run --no-browser</code> (assuming the box was set up with the script in step 1 of that section).</li>
     </ul>
   </li>
   <li>Paste the ISDi link into your browser's address bar.
