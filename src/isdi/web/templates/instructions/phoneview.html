@@ -1,0 +1,63 @@
+{% from 'instructions/_macros.html' import toc, troubleshoot %}
+
+<h1>PhoneView</h1>
+{{ toc([('phoneview-basic', 'Steps'), ('troubleshooting-phoneview', 'Troubleshooting')]) }}
+<p>PhoneView shows the phone's screen in a browser tab. From that tab you can tap, type, and take screenshots. It works with a phone plugged into this computer, or during a remote consultation.</p>
+
+<h2 id="phoneview-basic">Steps</h2>
+
+<ol>
+  <li>Ensure you have the necessary prerequisites:
+    <ul>
+      <li>An iPhone (iOS 16+) or an Android (11+) plugged into this computer.</li>
+      <li>iPhone: <a href="#iphone-devmode">Developer Mode</a> enabled.</li>
+      <li>Android: <a href="#android-basic">USB debugging</a> enabled.</li>
+    </ul>
+  </li>
+  <li><b>Click <i>PhoneView</i></b> in ISDi. The phone's screen opens in a new tab.
+    <ul>
+      <li>Only one tab can control the phone at a time.</li>
+      <li>On Android, PhoneView runs a temporary helper on the phone to stream the screen. The helper is not an app. It stops when the phone is unplugged.</li>
+    </ul>
+  </li>
+  <li><b>Keep the phone unlocked</b> while you use PhoneView.</li>
+  <li>To take a screenshot, <b>click <i>Take screenshot</i></b> in the <i>Screenshots</i> panel.
+    <ul>
+      <li>To add a note, type in the box under the screenshot. Notes appear in the PDF.</li>
+      <li>To change the order, drag the screenshots or use the arrows.</li>
+    </ul>
+  </li>
+  <li>Before you close the tab, <b>click <i>Download all as PDF</i></b>.
+    <ul>
+      <li>PhoneView deletes all screenshots when it stops.</li>
+      <li>To save a single screenshot as an image, click <i>Save</i> next to it.</li>
+    </ul>
+  </li>
+  <li>When you finish, follow <a href="#after">After the scan</a> to turn off developer mode and USB debugging.
+  </li>
+</ol>
+
+{% call troubleshoot('troubleshooting-phoneview') %}
+  <tr>
+    <td>PhoneView button is disabled</td>
+        <td>PhoneView requires Python 3.11 or newer. 
+          In the same Python env as ISDi, install it: <code>pip install "isdi-scanner[phoneview]"</code>. 
+          Verify: <code>isdi phoneview status</code>. Then, restart ISDi.</td>
+  </tr>
+  <tr>
+    <td>Clicking PhoneView reopens ISDi</td>
+    <td>ISDi in <code>--debug</code> mode uses port <code>6201</code>. PhoneView also uses port <code>6201</code> by default. Run ISDi without <code>--debug</code>, or set <code>ISDI_PHONEVIEW_PORT</code> to another port.</td>
+  </tr>
+  <tr>
+    <td>iPhone screen is blank in PhoneView</td>
+    <td>Unlock the phone. Then check that <a href="#iphone-devmode">Developer Mode</a> is on. It only turns on after the phone restarts.</td>
+  </tr>
+  <tr>
+    <td>PhoneView says <i>"Another browser controls this phone"</i></td>
+    <td>Close the other PhoneView tab. Only one tab can control the phone at a time.</td>
+  </tr>
+  <tr>
+    <td>PhoneView shows no video</td>
+    <td>Open PhoneView from an address that starts with <code>https://</code> or <code>localhost</code>. Browsers only play the video on those addresses.</td>
+  </tr>
+{% endcall %}

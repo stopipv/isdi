@@ -1,0 +1,74 @@
+{% from 'instructions/_macros.html' import shot, toc, troubleshoot %}
+
+<h1>Connecting an iPhone / iPad</h1>
+
+{{ toc([('iphone-basic', 'Basic steps'), ('iphone-devmode', 'Developer Mode'), ('troubleshooting-ios', 'Troubleshooting')]) }}
+
+
+<h2 id="iphone-basic">Basic steps</h2>
+<p>
+  To run a normal ISDi scan, follow just these <a href="#iphone-basic">basic steps</a>.
+  To use PhoneView, you will need to additionally enable <a href="#iphone-devmode">Developer Mode</a>.
+</p>
+<ol>
+    <li><b>Unlock the iPhone and connect it</b> to this computer with the USB cable.
+        Keep it on the home screen.</li>
+    <li><b>Tap <i>Trust</i></b> on the <i>"Trust This Computer?"</i> prompt that appears on
+        the phone, then <b>enter the phone's passcode</b> when asked.
+        <div class="d-flex flex-wrap">
+            {{ shot('ios-trust-prompt.png', '"Trust This Computer?" prompt', 'mr-3') }}
+            {{ shot('ios-trust-passcode.png', 'Enter the passcode to confirm') }}
+        </div>
+    </li>
+    <li><b>Wait for the phone to appear in ISDi.</b> The device list on the main
+        page updates by itself. While the phone is waiting for <i>Trust</i> it is listed as
+        not trusted yet. Once trusted, it shows the phone's model and name.</li>
+    <li>Click <b>Scan</b>. The scan usually takes a few seconds.</li>
+</ol>
+
+<h2 id="iphone-devmode">Developer Mode</h2>
+<p>Skip this if you only want to scan. You only need Developer Mode to view the screen with <a href="#phoneview">PhoneView</a> on iOS 16 or later, and turning it on restarts the phone.</p>
+<ol>
+  <li><b>Plug in the phone and tap <i>Trust</i></b> using steps 1 and 2 of <a href="#iphone-basic">Basic steps</a>.</li>
+  <li><b>Open <i>Settings</i> &rarr; <i>Privacy &amp; Security</i></b>, scroll to the bottom, and <b>tap <i>Developer Mode</i></b>.
+    {{ shot('ios-devmode-settings.png', 'Settings → Privacy & Security → Developer Mode') }}
+    If <i>Developer Mode</i> is not listed, see <a href="#troubleshooting-ios">Troubleshooting</a>.
+  </li>
+  <li><b>Turn on the <i>Developer Mode</i> switch</b>, then <b>tap <i>Restart</i></b>.
+    {{ shot('ios-devmode-restart.png', 'Turn on the switch, then Restart') }}
+  </li>
+  <li><b>Unlock the phone after it restarts.</b> When asked <i>"Turn On Developer Mode?"</i>, <b>tap <i>Turn On</i></b> and <b>enter the passcode</b>.
+    {{ shot('ios-devmode-confirm.png', '"Turn On Developer Mode?" after the restart') }}
+  </li>
+  <li><b>Approve <i>Trust</i> again</b> if asked, then click <b>PhoneView</b> in ISDi.</li>
+  <li>When you finish, <b>turn <i>Developer Mode</i> back off</b> in <a href="#after-ios">After the scan</a>.</li>
+</ol>
+
+{% call troubleshoot('troubleshooting-ios') %}
+  <tr>
+    <td>The <i>Trust</i> prompt never appears</td>
+    <td>Unplug, unlock, and plug back in. If the phone was told <i>Don't Trust</i> earlier, it will not ask again until its trust settings are reset: open <i>Settings</i> &rarr; <i>General</i> &rarr; <i>Transfer or Reset iPhone</i> &rarr; <i>Reset</i> &rarr; <i>Reset Location &amp; Privacy</i>. <strong>Do not tap <i>Erase All Content and Settings</i>.</strong></td>
+  </tr>
+  <tr>
+    <td>The phone is not detected at all</td>
+    <td>
+      <ul class="mb-0 pl-3">
+        <li>macOS: open Finder and check that the phone appears in the sidebar.</li>
+        <li>Windows / WSL2: install Apple Devices or iTunes from the Microsoft Store; it provides the USB driver for iPhones. Open it once with the phone connected.</li>
+        <li>Linux: install and start <code>usbmuxd</code> with <code>sudo apt install usbmuxd</code>.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>The phone is detected, but the scan fails</td>
+    <td>The phone may have locked. Unlock it, keep the screen on, and scan again.</td>
+  </tr>
+  <tr>
+    <td><i>Developer Mode</i> is missing from <i>Settings</i></td>
+    <td>Confirm iOS 16 or later in <i>Settings</i> &rarr; <i>General</i> &rarr; <i>About</i> &rarr; <i>iOS Version</i>. iOS hides <i>Developer Mode</i> until a developer tool contacts the phone. With the phone plugged in and trusted, run <code>pymobiledevice3 amfi reveal-developer-mode</code> in a terminal, or <code>pymobiledevice3.exe amfi reveal-developer-mode</code> in Windows on WSL2, then reopen <i>Settings</i>.</td>
+  </tr>
+  <tr>
+    <td>Still stuck?</td>
+    <td>Run <code>pymobiledevice3 usbmux list</code> in a terminal, or <code>pymobiledevice3.exe usbmux list</code> in Windows on WSL2. If the phone is not listed there, the problem is the cable, driver, or trust rather than ISDi.</td>
+  </tr>
+{% endcall %}

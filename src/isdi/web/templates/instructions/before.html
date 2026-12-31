@@ -1,0 +1,41 @@
+<h1>Before you start</h1>
+<p>
+  ISDi checks an Android phone or iPhone over USB for stalkerware, spouseware, and dual-use apps.
+  It reads only installed apps and their permissions.
+  Nothing is installed on the phone.
+  Source code: <a href="https://github.com/stopipv/isdi" target="_blank" rel="noopener">github.com/stopipv/isdi</a>.
+</p>
+
+<ul>
+  <li><b>Use a data cable.</b> Some cheap or "charge-only" cables carry power but no data,
+    and the phone will never show up. If nothing happens when you plug in, try another cable
+    or USB port.</li>
+  <li><b>Connect one phone at a time.</b></li>
+  <li><b>The phone's owner should do every step on the phone</b> &mdash; unlocking it,
+    entering the passcode, and approving the connection. These prompts exist so that a
+    computer cannot read the phone without the owner's permission.</li>
+  <li><b>Keep the phone unlocked</b> and plugged in until the scan finishes. Leave it
+    plugged in while you look through the results, too: opening an app's details reads
+    from the phone again.</li>
+  <li><b>Think about what the changes might reveal.</b> Turning on Android <i>Developer
+    options</i> or iOS <i>Developer Mode</i> leaves a visible setting on the phone. If someone else
+    checks this phone, they may notice it. The <a href="#after">After the scan</a> section
+    explains how to turn everything back off.</li>
+</ul>
+
+&nbsp;
+
+<h4>New in v1.1.1</h4>
+<ul>
+  <li>
+    <strong>PhoneView</strong> is a new feature that allows users to view & navigate through the phone's UI over a USB connection.
+    This feature can also capture and hash screenshots of the phone's screen. 
+    It is available for iPhones running iOS 16 or later, and Android phones running Android 11 or later.
+  </li>
+  <li>The Madison Tech Clinic is developing a new workflow to <strong>use ISDi during remote consultations</strong>. 
+    Select partner organizations elsewhere in the state will receive small computers with the ability to run ISDi and to 
+    connect to a private <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> network run by MTC.
+    When a client visits a partner's office, they will be able to connect their phone to one of these computers via USB, 
+    which will allow the consultant to run ISDi and PhoneView from their endpoint.
+  </li>
+</ul>

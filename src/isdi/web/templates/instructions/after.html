@@ -1,0 +1,35 @@
+{% from 'instructions/_macros.html' import shot, toc %}
+
+<h1>After the scan</h1>
+<p>ISDi does not undo <a href="#android-basic">USB debugging</a> or <a href="#iphone-devmode">Developer Mode</a> on its own. 
+When you are done with ISDi:</p>
+<ol>
+  <li>Click <i>Close App and End Session</i></li>
+  <li>Unplug the phone</li>
+  <li>Follow the steps below to ensure ISDi leaves no visible trace.</li>
+</ol>
+  
+<!-- {{ toc([('after-ios', 'iPhone / iPad'), ('after-android', 'Android')]) }} -->
+
+<h2 id="after-ios">iPhone / iPad</h2>
+<p>If you only ran a standard scan, you do not need to change anything on the phone. iOS does not show a list of trusted computers in <i>Settings</i>.</p>
+
+<p>If you turned on <a href="#iphone-devmode">Developer Mode</a> for PhoneView, turn it back off below:</p>
+<ol>
+  <li>Open <i>Settings</i> &rarr; <i>Privacy &amp; Security</i> &rarr; <i>Developer Mode</i>.</li>
+  <li>Switch <i>Developer Mode</i> off</li>
+  <li>Restart the phone. The menu row staying visible afterwards is normal</li>
+</ol>
+
+<h2 id="after-android">Android</h2>
+<ol>
+  <li><strong>Untrust this computer.</strong> Open <i>Developer options</i> and tap <i>Revoke USB debugging authorizations</i>.</li>
+  <li><strong>Turn off <i>USB debugging</i></strong> by reversing the <a href="#android-basic">instructions</a>.
+    <ul>
+      <li>On Xiaomi, Redmi, or POCO, also turn off <i>USB debugging — Security settings</i> if it was turned on.</li>
+    </ul>
+  </li>
+  <li>Finally, disable <i>Use developer options</i> at the top of the screen. On most phones this hides the menu again.
+    {{ shot('android-devoptions-off.png', 'Main Developer options switch — turn it off') }}
+  </li>
+</ol>

@@ -1,6 +1,6 @@
 # IPV Spyware Discovery (ISDi) Tool
 
-ISDi tool checks Android or iOS devices for apps that can be used for surveillaince
+ISDi tool checks Android or iOS devices for apps that can be used for surveillance
 (a.k.a "stalkerware", "spouseware", "spyware" apps). ISDi's technical details are included
 in ["Clinical Computer Security for Victims of Intimate Partner Violence"
 (USENIX 2019)](https://www.usenix.org/conference/usenixsecurity19/presentation/havron). The blacklist is based
@@ -119,7 +119,7 @@ UI")
 
 ### Viewing the phone's screen (optional: PhoneView)
 
-[PhoneView](https://github.com/rchatterjee/phone-controller) shows the connected
+[PhoneView](https://github.com/rchatterjee/phone-view) shows the connected
 phone's screen in the browser, and lets the consultant tap and type on it. It needs
 Python 3.11+. Install it together with ISDi:
 

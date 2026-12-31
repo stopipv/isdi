@@ -1,6 +1,6 @@
 <div class="isdi-page">
     <div class="isdi-header">
-        <h4 class="isdi-title"><b>{{ title }}</b>{% if platform %} <span class="isdi-subtitle">({{ platform }})</span>{% endif %}</h4>
+        <h4 class="isdi-title"><b>{{ title }}</b> <span class="isdi-subtitle">{% if platform %}({{ platform }}){% endif %}<span class="ml-2">v{{ isdi_version }}</span>{% if update_version %}<a href="#" class="ml-2" data-toggle="modal" data-target="#updateModal">Update available (v{{ update_version }})</a>{% endif %}</span></h4>
         <div class="isdi-actions">
             <a class='btn btn-normal' href="/instruction" target="_blank" rel="noopener" data-toggle="tooltip" title="Instruction for preparing your
                       device for a scan."><u>Scan Instructions</u></a>
@@ -12,7 +12,7 @@
     <div class="col-lg-4 col-xl-3">
         <div class="isdi-panel isdi-sidebar">
         <div class="isdi-section-copy">
-            <p><!-- {{ title }} is  -->An <a href="https://github.com/rchatterjee/phone_scanner" target="_blank" rel="noopener">open-source</a> app
+            <p><!-- {{ title }} is  -->An <a href="https://github.com/stopipv/isdi" target="_blank" rel="noopener">open-source</a> app
                 for scanning Android and iOS devices to find apps that
                 can be used to spy, track, or otherwise monitor a person.
             </p>
@@ -208,3 +208,26 @@
     </div>
 </div>
 </div>
+{% if update_version %}
+<div class="modal fade" id="updateModal" tabindex="-1" role="dialog" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">Update available: v{{ update_version }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p>You are running <code>v{{ isdi_version }}</code>. Version <code>v{{ update_version }}</code> is available.</p>
+                <p><a href="https://github.com/stopipv/isdi/releases/tag/v{{ update_version }}" target="_blank" rel="noopener">View release notes and changelog</a></p>
+                <p class="mb-1"><strong>If installed with pip:</strong></p>
+                <pre class="bg-light p-2"><code>pip install --upgrade isdi-scanner</code></pre>
+                <p class="mb-1"><strong>If running from git:</strong></p>
+                <pre class="bg-light p-2 mb-0"><code>git fetch --tags &amp;&amp; git checkout v{{ update_version }}</code></pre>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

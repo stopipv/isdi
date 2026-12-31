@@ -1,0 +1,82 @@
+{% from 'instructions/_macros.html' import shot, toc, troubleshoot %}
+
+<h1>Connecting an Android phone</h1>
+{{ toc([('android-basic', 'Steps'), ('android-brands', "Finding 'Build number' & 'Developer options'"), ('troubleshooting-android', 'Troubleshooting')]) }}
+<h2 id="android-basic">Steps</h2>
+<!-- <p>Android phones only connect to a computer after USB debugging is turned on inside the hidden Developer options menu.</p> -->
+
+<ol>
+  <li><strong>Turn on Developer options.</strong> Open <i>Settings</i> &rarr; <i>About phone</i>, find <i>Build number</i>, and <strong>tap it 7 times</strong>. Enter the phone's PIN if asked. You will see <i>"You are now a developer!"</i> or <i>"Already a developer"</i>.
+    {{ shot('android-build-number.png', 'Tap Build number 7 times') }}
+    If you cannot find <i>Build number</i>, search for "build number" in <i>Settings</i> or check <a href="#android-brands">Finding 'Build number' &amp; 'Developer options'</a>.
+  </li>
+  <li>Open <i>Settings</i> &rarr; <i>System</i> &rarr; <i>Developer options</i>, <strong>turn on <i>USB debugging</i></strong>, and <strong>tap <i>OK</i></strong>.
+    {{ shot('android-usb-debugging.png', 'Developer options → USB debugging') }}
+    If you cannot find <i>Developer options</i>, search for "developer options" in <i>Settings</i> or check <a href="#android-brands">Finding 'Build number' &amp; 'Developer options'</a>.
+  </li>
+  <li><strong>Unlock the phone and plug it into the computer</strong> with a data USB cable. On <i>"Allow USB debugging?"</i>, <strong>leave <i>"Always allow from this computer"</i> unticked</strong>. That prevents the phone from trusting this computer after the session. <strong>Tap <i>Allow</i></strong>.
+    {{ shot('android-allow-usb-debugging.png', '"Allow USB debugging?" prompt — leave "Always allow" unticked') }}
+  </li>
+  <li>In ISDi, <strong>wait for the phone to appear</strong> on the main page, then click <strong>Scan</strong>.</li>
+  <li>When you finish, <strong>turn <i>Developer options</i> and <i>USB debugging</i> back off</strong> in <a href="#after-android">After the scan</a>.</li>
+</ol>
+
+<h2 id="android-brands">Finding 'Build number' &amp; 'Developer options'</h2>
+<p>Menu names vary between manufacturers and Android versions. The most common ones are listed below.</p>
+<div class="table-wrap mt-3 mb-4">
+  <table class="table table-bordered">
+    <thead class="thead-light">
+      <tr><th>Brand</th><th>Build number</th><th>Developer options</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Google Pixel, stock Android</td>
+        <td><i>Settings</i> &rarr; <i>About phone</i> &rarr; <i>Build number</i></td>
+        <td><i>Settings</i> &rarr; <i>System</i> &rarr; <i>Developer options</i></td>
+      </tr>
+      <tr>
+        <td>Samsung</td>
+        <td><i>Settings</i> &rarr; <i>About phone</i> &rarr; <i>Software information</i> &rarr; <i>Build number</i></td>
+        <td>Bottom of main <i>Settings</i></td>
+      </tr>
+      <tr>
+        <td>Xiaomi, Redmi, POCO</td>
+        <td><i>Settings</i> &rarr; <i>About phone</i> &rarr; <i>MIUI version</i>, <i>HyperOS version</i>, or <i>OS version</i></td>
+        <td><i>Settings</i> &rarr; <i>Additional settings</i> &rarr; <i>Developer options</i></td>
+      </tr>
+      <tr>
+        <td>OnePlus, OPPO, Realme</td>
+        <td><i>Settings</i> &rarr; <i>About device</i> &rarr; <i>Version</i> &rarr; <i>Build number</i></td>
+        <td><i>Settings</i> &rarr; <i>Additional settings</i> or <i>System settings</i> &rarr; <i>Developer options</i></td>
+      </tr>
+      <tr>
+        <td>Motorola</td>
+        <td><i>Settings</i> &rarr; <i>About phone</i> &rarr; <i>Build number</i></td>
+        <td><i>Settings</i> &rarr; <i>System</i> &rarr; <i>Developer options</i></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+{% call troubleshoot('troubleshooting-android') %}
+  <tr>
+    <td><i>"Allow USB debugging?"</i> missing or <code>unauthorized</code></td>
+    <td>Unlock the phone and swipe down notifications to check for a hidden prompt. If it is still missing, unplug the cable, open <i>Developer options</i> &rarr; <i>Revoke USB debugging authorizations</i>, toggle <i>USB debugging</i> off and on, and plug back in.</td>
+  </tr>
+  <tr>
+    <td>Charging only, not detected</td>
+    <td>Pull down the notification shade, tap <i>"Charging this device via USB"</i>, and choose <i>File transfer</i> or <i>MTP</i>. Some phones only enable debugging in this mode.<br><img class="content-image my-2" style="max-width: 220px;" alt="Choosing File Transfer for USB" src="{{ url_for('static', filename='images/usb_android.resized.png') }}"></td>
+  </tr>
+  <tr>
+    <td><code>no permissions</code> on Linux</td>
+    <td><code>adb</code> does not have permission to open the USB device. Install udev rules with <code>sudo apt install android-sdk-platform-tools-common</code>, then unplug and replug the phone.</td>
+  </tr>
+  <tr>
+    <td>Screen taps do not work in PhoneView on Xiaomi, Redmi, or POCO</td>
+    <td>Open <i>Developer options</i> and turn on <i>USB debugging — Security settings</i>. Scanning works without this setting.</td>
+  </tr>
+  <tr>
+    <td>Still stuck?</td>
+    <td>Run <code>adb devices</code> in a terminal, or <code>adb.exe devices</code> in Windows on WSL2. The phone should appear as <code>device</code>. <code>unauthorized</code> means the prompt is pending; a blank list means a cable, driver, or USB debugging issue. On Windows, Samsung and Xiaomi may need manufacturer USB drivers.</td>
+  </tr>
+{% endcall %}

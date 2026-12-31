@@ -2,11 +2,16 @@
 
 import hmac
 import secrets
+import json
+import threading
 from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlencode
+from urllib.request import urlopen
 from flask import Flask, abort, redirect, request, session
 from flask_sqlalchemy import SQLAlchemy
+
+from isdi import __version__
 
 __all__ = ["create_app"]
 
@@ -196,6 +201,40 @@ def install_security(app, token: str) -> None:
         return resp
 
 
+_PYPI_URL = "https://pypi.org/pypi/isdi-scanner/json"
+_latest_version = None
+_update_checked = False
+_update_checking = False
+
+
+def _version_tuple(version: str):
+    parts = version.strip().lstrip("v").split(".")
+    return tuple(int(p) for p in parts) if all(p.isdigit() for p in parts) else None
+
+
+def _start_update_check():
+    global _update_checking
+    if _update_checked or _update_checking:
+        return
+    _update_checking = True
+
+    def _fetch():
+        global _latest_version, _update_checked, _update_checking
+        try:
+            with urlopen(_PYPI_URL, timeout=3) as resp:
+                latest = json.loads(resp.read().decode("utf-8"))["info"]["version"]
+            cur_t, lat_t = _version_tuple(__version__), _version_tuple(latest)
+            if cur_t and lat_t and lat_t > cur_t:
+                _latest_version = latest
+            _update_checked = True
+        except Exception:
+            pass
+        finally:
+            _update_checking = False
+
+    threading.Thread(target=_fetch, daemon=True).start()
+
+
 def create_app(config=None):
     """Create and configure Flask application"""
     from isdi.config import get_config
@@ -219,6 +258,15 @@ def create_app(config=None):
     app.config["ISDI_CONFIG"] = config
 
     install_security(app, config.ACCESS_TOKEN)
+
+    if not config.TEST:
+        _start_update_check()
+
+    @app.context_processor
+    def _version_context():
+        if not config.TEST and not _update_checked:
+            _start_update_check()
+        return {"isdi_version": __version__, "update_version": _latest_version}
 
     # Initialize extensions
     from isdi.web import sa

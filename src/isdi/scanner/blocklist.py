@@ -137,7 +137,7 @@ def flag_str(flags):
             "stalkerware": "This app is a known spyware/stalkerware app.",
             "regex-spy": "This app's name or its app-id contain words like 'spy', 'track', etc.",
             "offstore-spyware": (
-                "This app is a spyware app, distributed outside official applicate stores, e.g., "
+                "This app is a spyware app, distributed outside official app stores, e.g., "
                 "Play Store or iTunes App Store"
             ),
             "co-occurrence": "This app appears very frequently with other offstore-spyware apps.",
