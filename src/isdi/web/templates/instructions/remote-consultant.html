@@ -161,7 +161,7 @@ isdi run --no-browser</code></pre>
 </ol> -->
 <ol>
   <li>Join the video call with the client and advocate.</li>
-  <li>Turn on Tailscale on your computer.</li>
+  <li>Turn on Tailscale on your computer and ensure you are signed into the right account.</li>
   <li>Make sure the advocate has connected the phone to the remote clinic box. See <a href="#remote-advocate">For advocates</a>.</li>
   <li>Start ISDi on the remote clinic box.
     <ul>
@@ -190,18 +190,18 @@ isdi run --no-browser</code></pre>
 </ol>
 
 <h2 id="remote-security">Security</h2>
-<p>To scan or open a phone in PhoneView through the box's <code>ts.net</code> address, a consultant needs:</p>
+<p>To scan or open a phone in PhoneView through the box's <code>ts.net</code> address, <b>someone must have:</b></p>
 <ol>
-  <li>A Tailscale account listed in <code>group:consultants</code>.</li>
+  <li>Access to a Tailscale account listed in <code>group:consultants</code>.</li>
   <li>The current ISDi access token. ISDi creates a new token each time it starts. The token works for any number of sign-ins until the current ISDi process stops.</li>
   <li>Approval of the USB connection on the unlocked phone: <i>Allow USB debugging?</i> on Android or <i>Trust This Computer?</i> on iPhone.</li>
 </ol>
 <p>PhoneView will only work in one browser tab at a time. Any number of browsers can be signed in to ISDi at once.</p>
-<p>Remaining risks:</p>
+<p><b>Remaining risks to the system include:</b></p>
 <ol>
   <li>A person with the <code>clinic</code> password can connect to the box with <code>ssh</code> and run <code>adb</code> on a plugged-in Android phone that has approved the box. They do not need the ISDi token.</li>
   <li>Any member of <code>group:consultants</code> with the current token can open ISDi and see the scan results, start a scan and open PhoneView. ISDi does not record who signed in.</li>
-  <li>USB debugging, Developer Mode and iPhone trust stay on the phone after it is unplugged, until they are turned off or reset. Follow <a href="#after">After the scan</a>.</li>
+  <li>USB debugging, Developer Mode and iPhone trust stay on the phone after it is unplugged, until they are turned off or reset. See <a href="#after">After the scan</a> for more details.</li>
 </ol>
 
 {% call troubleshoot('troubleshooting-remote', 'Troubleshooting') %}
