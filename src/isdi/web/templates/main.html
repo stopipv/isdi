@@ -19,13 +19,6 @@
          var serial = {{ (serial or "") | tojson }};
          var scanid = {{ (scanid or "") | tojson }};
 	
-         function close_window(msg) {
-		 if (confirm(msg)) {
-			 open('','_parent','');
-			 close();
-		 }
-	 }
-
          function close_app(msg) {
 		 if (confirm(msg)) {
 			 close();
@@ -95,9 +88,6 @@
         {% endif %}
         {% if task == 'instruction' %}
           {% include "instruction.html" %}
-        {% endif %}
-        {% if task == 'instruction_old' %}
-          {% include "instruction-old.html" %}
         {% endif %}
         {% if task == 'evidence' %}
           {% include "evidence.html" %}

@@ -78,7 +78,6 @@ isdi = [
     "web/templates/form.html",
     "web/templates/home.html",
     "web/templates/instruction.html",
-    "web/templates/instruction-old.html",
     "web/templates/instructions/_macros.html",
     "web/templates/instructions/after.html",
     "web/templates/instructions/android.html",
