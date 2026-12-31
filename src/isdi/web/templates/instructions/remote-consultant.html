@@ -1,0 +1,264 @@
+{% from 'instructions/_macros.html' import toc, troubleshoot %}
+
+<h1>Remote consultations for consultants</h1>
+{{ toc([('remote-setup', 'One-time setup'), ('remote-each', 'Each consultation'), ('remote-security', 'Security'), ('troubleshooting-remote', 'Troubleshooting')]) }}
+<h2 id="remote-intro">Introduction</h2>
+<p>This guide lets a consultant work with a client's phone remotely. The client will plug their phone into a small computer we call the <strong>remote clinic box</strong>, which lives at the office of the victim service provider. During the consultation, you will establish a connection via <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> to the clinic box, which runs ISDi and PhoneView. You will be able to run ISDi and navigate through the phone's UI via PhoneView. The client will see every action on their phone screen and can stop at any time by unplugging the phone.</p>
+
+<h4>Terminology</h4>
+<ul>
+  <li><b>Remote clinic box:</b> the small Intel computer at the partner office that the phone is plugged into. It has no screen. It runs ISDi and PhoneView.</li>
+  <li><b>Consultant computer:</b> this could be a shared laptop at the tech clinic that consultants use or the consultant's personal computer.</li>
+  <li><b>Consultant:</b> the expert at the tech clinic. They use their own computer, signed in to the tailnet.</li>
+  <li><b>Victim service provider (VSP):</b> an organization that provides case management and advocacy services to survivors. MTC plans to mail remote clinic boxes to some of our partners.</li>
+  <li><b>Advocate:</b> the case manager, support staff, or other professional at the VSP.</li>
+  <li><b>Client:</b> the survivor receiving the consultation. In this workflow, it is expected that the client will visit the VSP's office and attend the remote consultation physically with the advocate, although <i>not</i> the tech clinic consultant.</li>
+</ul>
+
+<h2 id="remote-setup">One-time setup</h2>
+
+<h4 id="remote-setup-tailnet">Tailscale setup for network admin</h4>
+<ol>
+  <li>A tech clinic admin should only need to do this once for the organization.</li>
+  <li>Create a tailnet, or use your organization's. In the admin console, under <i>DNS</i>, turn on <i>MagicDNS</i> and <i>HTTPS Certificates</i>. <code>tailscale serve</code> needs both for its <code>https://&lt;computer&gt;.&lt;tailnet&gt;.ts.net</code> address.</li>
+  <li>Add an access rule so that only consultants can access the remote clinic boxes, and only on these ports. Ensure no other rules use <code>tag:clinic-box</code>. In the access controls file:
+    <pre><code>{
+  "groups":    { "group:consultants": ["alice@example.org", "bob@example.org"] },
+  "tagOwners": { "tag:clinic-box": ["autogroup:admin"] },
+  "grants": [
+    { "src": ["group:consultants"], "dst": ["tag:clinic-box"], "ip": ["tcp:22", "tcp:443", "tcp:8443"] }
+  ]
+}</code></pre>
+  </li>
+  <li>Invite consultants to the tailnet, and add their email address to <code>group:consultants</code>.
+    <ul>
+      <li><b>Remember to add your own email address too!</b></li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="remote-setup-box">Setting up a remote clinic box</h4>
+<ol>
+  <li>Acquire a small x86_64 computer with Ubuntu 24.04 or newer and a USB port. 
+    Ensure there is an admin account with sudo, SSH, and an internet connection. 
+    In the BIOS, set the box to turn back on by itself after a power cut. 
+    <ul>
+      <li>We used a Dell Wyse 3040 running Ubuntu Server 26.04. This <a href="https://github.com/WISPR-lab/remote-isdi-setup" target="_blank" rel="noopener">script</a> does steps 2, 4, 5, 6 and 7.</li>
+    </ul>
+  </li>
+  <li>
+      Install Tailscale on the box and sign in. The following command prints a login link in the box's terminal. Copy the link into a browser on any computer where you are signed in to Tailscale as a tailnet admin.
+    <pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+  </li>
+  <li>
+    In the admin console, give the box the tag <code>tag:clinic-box</code> and choose <i>Disable key expiry</i> for it in the admin console. Otherwise the box drops off the tailnet every 180 days until someone signs in again.
+  </li>
+  <li>
+    Install ISDi, PhoneView and the USB tools.
+    <pre><code>sudo apt install adb usbmuxd python3-venv tmux
+sudo python3 -m venv /opt/isdi
+sudo /opt/isdi/bin/pip install "isdi-scanner[phoneview]"
+sudo ln -s /opt/isdi/bin/isdi /opt/isdi/bin/phoneview /usr/local/bin/</code></pre>
+  </li>
+  <li>To give consultants their own login, create a regular account named <code>clinic</code>.
+    <pre><code>sudo useradd -m -G plugdev clinic
+sudo passwd clinic</code></pre>
+  </li>
+  <li>Publish ISDi and PhoneView inside the tailnet. <strong>Never use <code>tailscale funnel</code></strong>, which publishes to the whole internet.
+    <pre><code>sudo tailscale serve --bg --https=443  http://127.0.0.1:6200   # ISDi
+sudo tailscale serve --bg --https=8443 http://127.0.0.1:6201   # PhoneView
+tailscale serve status                                         # check both are listed</code></pre>
+  </li>
+  <li>Set SSH to accept passwords only over Tailscale.
+    <pre><code>sudo tee /etc/ssh/sshd_config.d/10-tailscale-only.conf &lt;&lt;'EOF'
+KbdInteractiveAuthentication no
+PasswordAuthentication no
+Match Address 100.64.0.0/10,fd7a:115c:a1e0::/48
+    PasswordAuthentication yes
+EOF
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh</code></pre>
+  </li>
+  <li>Ask the VSP for the SSID and password of their Wi-Fi network, and save both on the box before you ship it.
+    <ul>
+      <li>General:
+        <pre><code>sudo apt install wpasupplicant
+ip link                 # interface name
+sudo tee /etc/netplan/60-vsp-wifi.yaml &lt;&lt;'EOF'
+network:
+  version: 2
+  wifis:
+    &lt;interface&gt;:
+      dhcp4: true
+      optional: true
+      access-points:
+        "&lt;SSID&gt;":
+          password: "&lt;wifi password&gt;"
+EOF
+sudo chmod 600 /etc/netplan/60-vsp-wifi.yaml
+sudo netplan generate</code></pre>
+      </li>
+      <li>MTC, if you set up with the script in step 1:
+        <pre><code>sudo nmcli connection add type wifi ifname '*' con-name vsp-wifi ssid "&lt;SSID&gt;" wifi-sec.key-mgmt wpa-psk wifi-sec.psk "&lt;wifi password&gt;"</code></pre>
+      </li>
+    </ul>
+  </li>
+  <li>Ship the box. The VSP plugs it in, and the box joins their Wi-Fi by itself.
+    <ul>
+      <li>If the box does not come online, ask the VSP to plug an Ethernet cable from their router into the box.</li>
+      <li>MTC: if the VSP has no cable, talk them through joining the <code>Wyse-Setup-NN</code> Wi-Fi from a phone and opening <code>http://10.42.0.1</code>.</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="remote-setup-consultant">Consultant's computer</h4>
+<ol>
+  <li><a href="https://tailscale.com/download" target="_blank" rel="noopener">Install Tailscale</a> on the computer you are using.</li>
+  <li>Ask your admin to send you an <a href="https://tailscale.com/docs/features/sharing/how-to/invite-any-user" target="_blank" rel="noopener">invitation</a> to the Tailscale "tailnet" and accept it.</li>
+  <li>On the computer, open Tailscale and sign in with the email address the invite was sent to.</li>
+  <li><b>If you are using a shared computer,</b> make sure to sign out of Tailscale when you are done.</li>
+</ol>
+
+<h2 id="remote-each">Each consultation</h2>
+
+<p>MTC's remote clinic boxes add a workflow that other clinics may not have. Where MTC's steps differ, they are listed under "MTC".</p>
+
+<!-- <ol>
+  <li>To get the ISDi link, use one of these ways:
+    <ul>
+      <li>Consultation on the clinic calendar: the box starts ISDi one hour before the consultation starts. The box emails you the link. The subject starts with "Clinic session link". Do not forward the email.</li>
+      <li>No link email: ask the advocate to read you the box name from the label on the box. Sign in to the box with <code>ssh clinic@wyse-03</code>, using that name. Run <code>tmux</code>, then <code>clinic-session</code>. <code>clinic-session</code> prints the link.</li>
+    </ul>
+  </li>
+  <li>Copy the link and paste it into your browser's address bar. ISDi signs you in and removes the token from the address bar.
+    <ul>
+      <li>If you see the sign-in page instead, paste the access token from the email into the sign-in box.</li>
+    </ul>
+  </li> -->
+<!-- <ol>
+  <li>To start ISDi, sign in to the box as <code>clinic</code> (get the password from your admin) and run <code>isdi run --no-browser</code>.
+    <ul>
+      <li>Find the box's name with <code>tailscale status</code>.</li>
+      <li>Run <code>tmux</code> first, so ISDi keeps running if your SSH connection drops.</li>
+      <li>ISDi prints a one-time link: <code>http://127.0.0.1:6200/?token=…</code>.</li>
+
+    </ul>
+    <pre><code>ssh clinic@wyse-03
+tmux
+isdi run --no-browser</code></pre>
+  </li>
+  <li>Paste the link into your browser's address bar, with the box's tailnet name in place of <code>127.0.0.1:6200</code>. For example: <code>https://wyse-03.tail1234.ts.net/?token=…</code>. ISDi signs you in and removes the token from the address bar.
+    <ul>
+      <li>If you see the sign-in page instead, paste the access token that ISDi printed into the sign-in box.</li>
+    </ul>
+  </li>
+  <li>Wait for the phone to appear in ISDi, then click <i>Scan</i>.</li>
+  <li>To see the phone's screen, click <i>PhoneView</i>. See <a href="#phoneview">PhoneView</a>.
+    <ul>
+      <li>Only one PhoneView window can control the phone at a time.</li>
+    </ul>
+  </li>
+</ol> -->
+<ol>
+  <li>Join the video call with the client and advocate.</li>
+  <li>Turn on Tailscale on your computer.</li>
+  <li>Make sure the advocate has connected the phone to the remote clinic box. See <a href="#remote-advocate">For advocates</a>.</li>
+  <li>Start ISDi on the remote clinic box.
+    <ul>
+      <li>General: sign in as <code>clinic</code> and start ISDi:
+        <pre><code>tailscale status        # returns box name/addr
+ssh clinic@&lt;box&gt;
+tmux                    # keeps ISDi running if SSH drops
+isdi run --no-browser</code></pre>
+      </li>
+      <li>MTC: the box starts ISDi one hour before a scheduled consultation. It emails you the link, with the subject "Clinic session link". Do not forward the email. If you don't get an email, follow the General steps, but run <code>clinic-session</code> instead of <code>isdi run --no-browser</code>.</li>
+    </ul>
+  </li>
+  <li>Paste the ISDi link into your browser's address bar.
+    <ul>
+      <li>General: ISDi prints <code>http://127.0.0.1:6200/?token=…</code>. Replace <code>127.0.0.1:6200</code> with <code>&lt;box&gt;.&lt;tailnet&gt;.ts.net</code> and use <code>https://</code>.</li>
+      <li>MTC: copy the link from the email. If you clicked it and see the sign-in page, paste the access token from the email.</li>
+    </ul>
+  </li>
+  <li>Wait for the phone to appear in ISDi, click <i>Scan</i>, and review the apps with the client. To see the phone's screen or navigate the UI, click <i>PhoneView</i>.</li>
+  <li>To keep your PhoneView screenshots, click <i>Download all as PDF</i>. PhoneView deletes them when ISDi stops.</li>
+  <li>Click <i>Close App and End Session</i>, then ensure the client turns off developer options or developer mode. See <a href="#after">After the scan</a>.
+    <ul>
+      <li>MTC: if you connected via the link the box emailed you, the box deletes the scan results as soon as ISDi closes. It also turns off USB debugging on an Android phone that is still plugged in.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="remote-security">Security</h2>
+<p>To scan or open a phone in PhoneView through the box's <code>ts.net</code> address, a consultant needs:</p>
+<ol>
+  <li>A Tailscale account listed in <code>group:consultants</code>.</li>
+  <li>The current ISDi access token. ISDi creates a new token each time it starts. The token works for any number of sign-ins until the current ISDi process stops.</li>
+  <li>Approval of the USB connection on the unlocked phone: <i>Allow USB debugging?</i> on Android or <i>Trust This Computer?</i> on iPhone.</li>
+</ol>
+<p>PhoneView will only work in one browser tab at a time. Any number of browsers can be signed in to ISDi at once.</p>
+<p>Remaining risks:</p>
+<ol>
+  <li>A person with the <code>clinic</code> password can connect to the box with <code>ssh</code> and run <code>adb</code> on a plugged-in Android phone that has approved the box. They do not need the ISDi token.</li>
+  <li>Any member of <code>group:consultants</code> with the current token can open ISDi and see the scan results, start a scan and open PhoneView. ISDi does not record who signed in.</li>
+  <li>USB debugging, Developer Mode and iPhone trust stay on the phone after it is unplugged, until they are turned off or reset. Follow <a href="#after">After the scan</a>.</li>
+</ol>
+
+{% call troubleshoot('troubleshooting-remote', 'Troubleshooting') %}
+  <tr>
+    <td><code>ssh</code>: <i>Could not resolve hostname</i></td>
+    <td>Use the box's name exactly as <code>tailscale status</code> shows it. Turn on Tailscale on your computer.</td>
+  </tr>
+  <tr>
+    <td><code>ssh</code>: <i>Permission denied</i></td>
+    <td>Check the <code>clinic</code> password with your admin.</td>
+  </tr>
+  <tr>
+    <td>Browser cannot reach the <code>ts.net</code> address</td>
+    <td>Confirm you are signed in to the tailnet and allowed by the access rule. Check that the remote clinic box is online with <code>tailscale status</code>.</td>
+  </tr>
+  <tr>
+    <td>HTTPS or certificate error</td>
+    <td>Enable <i>MagicDNS</i> and <i>HTTPS Certificates</i> in the Tailscale admin console.</td>
+  </tr>
+  <tr>
+    <td><i>502 Bad Gateway</i></td>
+    <td>ISDi is not running on the remote clinic box. If ISDi runs on a port other than 6200, change the ISDi <code>tailscale serve</code> line to match.</td>
+  </tr>
+  <tr>
+    <td>ISDi sign-in page: <i>Invalid token</i></td>
+    <td>The link is from an earlier run. Use the link from the current <code>isdi run</code>.</td>
+  </tr>
+  <tr>
+    <td>Phone does not appear in ISDi</td>
+    <td>See troubleshooting for <a href="#troubleshooting-android">Android</a> or <a href="#troubleshooting-ios">iPhone</a>.</td>
+  </tr>
+  <tr>
+    <td>PhoneView button is greyed out</td>
+    <td>On the box, run <code>sudo /opt/isdi/bin/pip install "isdi-scanner[phoneview]"</code>, then restart ISDi.</td>
+  </tr>
+  <tr>
+    <td>PhoneView: <i>Nothing is published on port 8443</i></td>
+    <td>On the box, run the PhoneView <code>tailscale serve</code> line from the setup steps.</td>
+  </tr>
+  <tr>
+    <td>PhoneView tab: <i>Another browser controls this phone</i></td>
+    <td>Close the other PhoneView tab. Only one can control the phone.</td>
+  </tr>
+  <tr>
+    <td>PhoneView shows no video</td>
+    <td>Open PhoneView at the <code>https://</code> <code>ts.net</code> address. Browsers only decode video on HTTPS pages.</td>
+  </tr>
+  <tr>
+    <td>PhoneView tab: <i>Same-origin browser required</i></td>
+    <td>Set <code>ISDI_PHONEVIEW_PUBLIC_URL</code> to the address in the browser tab and restart ISDi. If PhoneView runs on a port other than 6201, change the PhoneView <code>tailscale serve</code> line to match.</td>
+  </tr>
+  <tr>
+    <td>Remote clinic box disappears from tailnet after months</td>
+    <td>The Tailscale key expired. Choose <i>Disable key expiry</i> for the machine in the Tailscale admin console.</td>
+  </tr>
+  <tr>
+    <td>Need to turn off remote access</td>
+    <td>On the box, run <code>sudo tailscale serve reset</code>.</td>
+  </tr>
+{% endcall %}

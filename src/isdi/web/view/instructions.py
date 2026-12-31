@@ -16,3 +16,15 @@ def instruction():
         is_termux=bool(os.environ.get("PREFIX")),
         is_debug=config.DEBUG,
     )
+
+
+@app.route("/instruction-old", methods=["GET"])
+def instruction_old():
+    return render_template(
+        "main.html",
+        task="instruction_old",
+        device_primary_user=config.DEVICE_PRIMARY_USER,
+        title=config.TITLE,
+        is_termux=bool(os.environ.get("PREFIX")),
+        is_debug=config.DEBUG,
+    )

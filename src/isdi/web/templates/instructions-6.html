@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ISDi - Stalkerware Scanner</title>
+    <link rel="stylesheet" href="../static/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="container-fluid isdi-body">
+<!-- === ISDI TEMPLATE BODY START === -->
+<style>
+  .isdi-instructions { line-height: 1.6; }
+  .isdi-instructions h4 { margin-top: 1.25rem; margin-bottom: 0.75rem; }
+  .isdi-instructions h5 { font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #495057; }
+  .isdi-instructions li { margin-bottom: 0.6rem; }
+  .inst-nav { position: sticky; top: 1rem; }
+  .inst-nav .nav-link { padding: 0.25rem 0; }
+  .isdi-shot { display: block; max-width: 260px; margin: 8px 0 16px; }
+  .isdi-shots { display: flex; flex-wrap: wrap; gap: 16px; }
+  .isdi-shots .isdi-shot { margin: 0; }
+</style>
+
+<div class="container isdi-page isdi-instructions">
+    <a href="#" onclick="window.close(); return false;">close these instructions</a>
+
+    <div class="row mt-2">
+        <nav class="col-md-3 mb-3" aria-label="Instructions">
+            <div class="inst-nav border p-3">
+                <ul class="nav flex-column" id="inst-tabs" role="tablist">
+                    <li class="nav-item"><a class="nav-link active font-weight-bold text-dark" role="tab" href="#before" data-pane="before">Before you start</a></li>
+                    <li class="nav-item"><a class="nav-link" role="tab" href="#iphone" data-pane="iphone">Connecting an iPhone</a></li>
+                    <li class="nav-item"><a class="nav-link" role="tab" href="#android" data-pane="android">Connecting an Android phone</a></li>
+                    <li class="nav-item"><a class="nav-link" role="tab" href="#after" data-pane="after">After the scan</a></li>
+                    <li class="my-2 border-top"></li>
+                    <li class="nav-item"><a class="nav-link" role="tab" href="#phoneview" data-pane="phoneview">PhoneView</a></li>
+                    <li class="nav-item"><span class="nav-link text-dark">Remote sessions</span></li>
+                    <li class="nav-item pl-3"><a class="nav-link" role="tab" href="#remote-consultant" data-pane="remote-consultant">Consultant</a></li>
+                    <li class="nav-item pl-3"><a class="nav-link" role="tab" href="#remote-advocate" data-pane="remote-advocate">Advocate</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="col-md-9">
+            <div class="border p-4">
+                <h3>Preparing a device for <span style="color: green; font-family: monospace;">ISDi - Stalkerware Scanner</span></h3>
+
+                <div class="tab-content" id="inst-content">
+                    <div class="tab-pane active" id="before" role="tabpanel">
+                        <p>
+                            ISDi checks an Android phone or iPhone over USB for stalkerware, spouseware, and dual-use apps.
+                            It reads only installed apps and their permissions.
+                            Nothing is installed on the phone.
+                            Source code: <a href="https://github.com/stopipv/isdi" target="_blank" rel="noopener">github.com/stopipv/isdi</a>.
+                        </p>
+
+                        <h4>Before you start</h4>
+                        <p>Linux, macOS, and Windows are supported. Native Windows covers iPhones only for now. WSL2 cannot see USB devices directly, so it has limited iOS support and PhoneView does not work there.</p>
+                        <ul>
+                            <li>Use a data USB cable. Charge-only cables carry power but no data, so the phone will never appear. Try another cable or port if nothing happens.</li>
+                            <li>Connect one phone at a time.</li>
+                            <li>The phone's owner does every step on the phone. Unlocking, entering the passcode, and tapping Trust or Allow exist so a computer cannot read the phone without permission.</li>
+                            <li>Keep the phone unlocked and plugged in. Leave it connected while reviewing results too, because opening an app's details reads from the phone again.</li>
+                            <li>Android Developer options and iOS Developer Mode leave a visible menu on the phone. If someone else checks this phone, they may notice it. Turn everything off afterwards in <a href="#after">After the scan</a>.</li>
+                        </ul>
+
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Phone</th>
+                                        <th>To scan</th>
+                                        <th>To use PhoneView</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>iPhone / iPad</td>
+                                        <td>Unlock, tap Trust, enter passcode</td>
+                                        <td>Same, plus <a href="#iphone-devmode">Developer Mode</a> on iOS 16 and later</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Android</td>
+                                        <td>Developer options, USB debugging, then tap Allow</td>
+                                        <td>Nothing extra. On Xiaomi, Redmi, or POCO, also turn on USB debugging — Security settings to allow screen taps.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="mb-0 mt-3">Next: <a href="#iphone">Connecting an iPhone</a> or <a href="#android">Connecting an Android phone</a>.</p>
+                    </div>
+
+                    <div class="tab-pane" id="iphone" role="tabpanel">
+                        <h4>Connecting an iPhone</h4>
+
+                        <h5 id="iphone-trust">Normal scan</h5>
+                        <p>A normal scan changes no settings on an iPhone.</p>
+                        <ol>
+                            <li>Unlock the iPhone and stay on the home screen. Plug it into the computer with a data USB cable.</li>
+                            <li>On the "Trust This Computer?" prompt, tap <strong>Trust</strong> and enter the passcode.
+                                <div class="isdi-shots mt-2">
+                                    <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-trust-prompt.png" alt="&quot;Trust This Computer?&quot; prompt"><figcaption class="figure-caption">"Trust This Computer?" prompt</figcaption></figure>
+                                    <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-trust-passcode.png" alt="Enter the passcode to confirm"><figcaption class="figure-caption">Enter the passcode to confirm</figcaption></figure>
+                                </div>
+                            </li>
+                            <li>In ISDi, wait for the phone to appear on the main page. It updates automatically and shows not trusted yet until approved, then shows the model and name.</li>
+                            <li>In ISDi, click Scan. The scan usually takes a few seconds.</li>
+                        </ol>
+
+                        <h5 id="iphone-devmode">Developer Mode for PhoneView</h5>
+                        <p>Skip this section for normal scans, or on iOS 15 and earlier. Check Settings &rarr; General &rarr; About &rarr; iOS Version if unsure. Turning Developer Mode on restarts the phone.</p>
+                        <ol>
+                            <li>Connect and trust the phone using the steps above.</li>
+                            <li>Open Settings &rarr; Privacy &amp; Security, scroll to the bottom, and tap Developer Mode.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-devmode-settings.png" alt="Settings → Privacy &amp; Security → Developer Mode"><figcaption class="figure-caption">Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</figcaption></figure>
+                                If Developer Mode is not listed, iOS hides it until a developer tool contacts the phone. With the phone plugged in and trusted, run this command, then reopen Settings:
+                                <pre class="mt-2 mb-1"><code>pymobiledevice3 amfi reveal-developer-mode</code></pre>
+                                On WSL2, run <code>pymobiledevice3.exe amfi reveal-developer-mode</code> in a Windows terminal.
+                            </li>
+                            <li>Turn on Developer Mode and tap Restart.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-devmode-restart.png" alt="Turn on the switch, then Restart"><figcaption class="figure-caption">Turn on the switch, then Restart</figcaption></figure>
+                            </li>
+                            <li>After the phone restarts, unlock it. When asked "Turn On Developer Mode?", tap Turn On and enter the passcode.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-devmode-confirm.png" alt="&quot;Turn On Developer Mode?&quot; after the restart"><figcaption class="figure-caption">"Turn On Developer Mode?" after the restart</figcaption></figure>
+                            </li>
+                            <li>Reconnect if needed, then click PhoneView in ISDi. The owner may need to tap <strong>Trust</strong> again.</li>
+                        </ol>
+
+                        <h5 id="troubleshooting-ios">Troubleshooting</h5>
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Symptom</th>
+                                        <th>Fix</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>"Trust This Computer?" never appears</td>
+                                        <td>Unplug, unlock the phone, and plug back in. If Don't Trust was tapped earlier, open Settings &rarr; General &rarr; Transfer or Reset iPhone &rarr; Reset &rarr; Reset Location &amp; Privacy. <strong>Do not tap Erase All Content and Settings.</strong></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Phone is not detected at all</td>
+                                        <td>On macOS, confirm the phone appears in Finder. On Windows or WSL2, install Apple Devices or iTunes from the Microsoft Store and open it once with the phone connected. On Linux, install and start <code>usbmuxd</code> with <code>sudo apt install usbmuxd</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Detected, but scan fails</td>
+                                        <td>The phone may have locked. Unlock it, keep the screen on, and scan again.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Developer Mode is missing</td>
+                                        <td>Confirm iOS 16 or newer, keep the phone plugged in and trusted, and run <code>pymobiledevice3 amfi reveal-developer-mode</code>. On WSL2, run <code>pymobiledevice3.exe amfi reveal-developer-mode</code> in a Windows terminal. Reopen Settings.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Still stuck</td>
+                                        <td>Run <code>pymobiledevice3 usbmux list</code>, or <code>pymobiledevice3.exe usbmux list</code> in Windows on WSL2. If missing there, the issue is the cable, driver, or trust rather than ISDi.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="mb-0 mt-3">Next: <a href="#after-ios">After the scan</a>.</p>
+                    </div>
+
+                    <div class="tab-pane" id="android" role="tabpanel">
+                        <h4>Connecting an Android phone</h4>
+                        <p>Android phones only talk to a computer after USB debugging is turned on inside the hidden Developer options menu.</p>
+
+                        <h5>Setup steps</h5>
+                        <ol>
+                            <li>Open Settings &rarr; About phone, find Build number, and tap it 7 times. Enter the phone's PIN if asked. You will see "You are now a developer!" or "Already a developer".
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/android-build-number.png" alt="Tap Build number 7 times"><figcaption class="figure-caption">Tap Build number 7 times</figcaption></figure>
+                                <div class="table-wrap mt-2 mb-2">
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead class="thead-light">
+                                            <tr>
+                                                <th>Brand</th>
+                                                <th>Where to find Build number</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Google Pixel, stock Android</td>
+                                                <td>Settings &rarr; About phone &rarr; Build number</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Samsung</td>
+                                                <td>Settings &rarr; About phone &rarr; Software information &rarr; Build number</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Xiaomi, Redmi, POCO</td>
+                                                <td>Settings &rarr; About phone &rarr; MIUI version, HyperOS version, or OS version</td>
+                                            </tr>
+                                            <tr>
+                                                <td>OnePlus, OPPO, Realme</td>
+                                                <td>Settings &rarr; About device &rarr; Version &rarr; Build number</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Motorola</td>
+                                                <td>Settings &rarr; About phone &rarr; Build number</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                If you cannot find it, search for build number at the top of Settings.
+                            </li>
+                            <li>Open Settings &rarr; System &rarr; Developer options. On Samsung, Developer options is at the bottom of main Settings. On Xiaomi, it is under Additional settings. Turn on USB debugging and tap OK. On Xiaomi, Redmi, or POCO, also turn on USB debugging — Security settings if you need to tap the screen in PhoneView; scanning still works without it.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/android-usb-debugging.png" alt="Developer options → USB debugging"><figcaption class="figure-caption">Developer options &rarr; USB debugging</figcaption></figure>
+                            </li>
+                            <li>Plug in the data USB cable and unlock the phone. On "Allow USB debugging?", <strong>leave "Always allow from this computer" unticked</strong> so the phone will not remember this computer after the session. Tap <strong>Allow</strong>.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/android-allow-usb-debugging.png" alt="&quot;Allow USB debugging?&quot; prompt — leave &quot;Always allow&quot; unticked"><figcaption class="figure-caption">"Allow USB debugging?" prompt — leave "Always allow" unticked</figcaption></figure>
+                            </li>
+                            <li>In ISDi, wait for the phone to appear on the main page, then click Scan.</li>
+                        </ol>
+
+                        <h5 id="troubleshooting-android">Troubleshooting</h5>
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Symptom</th>
+                                        <th>Fix</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>"Allow USB debugging?" missing or <code>unauthorized</code></td>
+                                        <td>Unlock the phone and swipe down notifications to check for a hidden prompt. If still missing, unplug, tap Developer options &rarr; Revoke USB debugging authorizations, toggle USB debugging off and on, and plug back in.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Charging only, not detected</td>
+                                        <td>Pull down the notification shade, tap "Charging this device via USB", and choose File transfer or MTP.<br><img class="content-image my-2" style="max-width: 260px;" alt="Choosing File Transfer for USB" src="../static/images/usb_android.resized.png"></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>no permissions</code> on Linux</td>
+                                        <td>Install udev rules with <code>sudo apt install android-sdk-platform-tools-common</code>, then unplug and replug the phone.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Still stuck</td>
+                                        <td>Run <code>adb devices</code>, or <code>adb.exe devices</code> in Windows on WSL2. Look for <code>device</code>. <code>unauthorized</code> means the prompt is pending; blank means cable, driver, or USB debugging. On Windows, Samsung and Xiaomi may need manufacturer USB drivers.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="mb-0 mt-3">Next: <a href="#after-android">After the scan</a>.</p>
+                    </div>
+
+                    <div class="tab-pane" id="after" role="tabpanel">
+                        <h4>After the scan</h4>
+                        <p>ISDi does not change these settings back by itself. When you are done, click Close App and End Session in ISDi if you have access to it, unplug the phone, and complete the steps below.</p>
+
+                        <h5 id="after-ios">iPhone / iPad</h5>
+                        <ol>
+                            <li>If Developer Mode was turned on for PhoneView, open Settings &rarr; Privacy &amp; Security &rarr; Developer Mode, switch it off, and restart. The menu row staying visible afterwards is normal.</li>
+                            <li>To forget this computer, open Settings &rarr; General &rarr; Transfer or Reset iPhone &rarr; Reset &rarr; Reset Location &amp; Privacy. This does not erase photos, messages, or apps; apps will ask for location and other permissions again next time they open. <strong>Do not tap Erase All Content and Settings</strong>, which wipes the phone.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/ios-reset-location-privacy.png" alt="Reset → Reset Location &amp; Privacy"><figcaption class="figure-caption">Reset &rarr; Reset Location &amp; Privacy</figcaption></figure>
+                            </li>
+                        </ol>
+
+                        <h5 id="after-android">Android</h5>
+                        <ol>
+                            <li>Open Developer options and tap Revoke USB debugging authorizations.</li>
+                            <li>Turn off USB debugging. On Xiaomi, Redmi, or POCO, also turn off USB debugging — Security settings if turned on.</li>
+                            <li>Turn off the main Use developer options switch at the top of the screen. On most phones this hides the menu again.
+                                <figure class="figure isdi-shot"><img class="figure-img img-fluid rounded border" loading="lazy" src="../static/images/instructions/android-devoptions-off.png" alt="Main Developer options switch — turn it off"><figcaption class="figure-caption">Main Developer options switch — turn it off</figcaption></figure>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="tab-pane" id="phoneview" role="tabpanel">
+                        <h4>PhoneView</h4>
+                        <p>PhoneView lets you see and operate the connected phone's screen in a new browser tab, and take screenshots. It works with a phone plugged directly into this computer or remotely through a partner computer.</p>
+                        <ul>
+                            <li>Click PhoneView in ISDi to open the viewer in a new tab.</li>
+                            <li>Only one browser tab can control the phone at a time.</li>
+                            <li>On iOS 16 and later, complete <a href="#iphone-devmode">Developer Mode for PhoneView</a> first.</li>
+                            <li>On Android, PhoneView runs a small temporary helper to stream the screen. It is not an app and stops when disconnected.</li>
+                            <li>Screenshots are deleted when PhoneView stops. Open the Screenshots panel and download them as a PDF before closing the tab.</li>
+                            <li>When you finish, complete <a href="#after">After the scan</a>.</li>
+                        </ul>
+
+                        <h5 id="troubleshooting-phoneview">Troubleshooting</h5>
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Symptom</th>
+                                        <th>Fix</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PhoneView button is disabled</td>
+                                        <td>PhoneView requires Python 3.11 or newer. Install with <code>pip install "isdi-scanner[phoneview]"</code> using the same Python as ISDi, verify with <code>isdi phoneview status</code>, and restart ISDi.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clicking PhoneView reopens ISDi</td>
+                                        <td>ISDi in <code>--debug</code> mode uses port <code>6201</code>, which collides with PhoneView's default port <code>6201</code>. Run ISDi without <code>--debug</code> or set <code>ISDI_PHONEVIEW_PORT</code> to another port.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>iPhone screen is blank in PhoneView</td>
+                                        <td>On iOS 16 or newer, confirm <a href="#iphone-devmode">Developer Mode</a> is turned on after restarting and the phone is unlocked.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PhoneView tab: <code>Another browser controls this phone</code></td>
+                                        <td>Close the other PhoneView tab. Only one tab can control the phone at a time.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PhoneView shows no video</td>
+                                        <td>Open it over <code>https://</code> or <code>localhost</code>. Browsers only decode video on HTTPS or localhost pages.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="remote-consultant" role="tabpanel">
+                        <h4>Remote sessions: Consultant</h4>
+                        <p>Select partner organizations will receive small computers running ISDi. Clients plug their phones into the computer over USB, and consultants connect to it over Tailscale.</p>
+                        <p>Tailscale is software that creates a private, encrypted network between approved devices over the internet. Only devices invited to that network can see or connect to each other.</p>
+<pre><code>consultant's browser --HTTPS--&gt; Tailscale (tailscale serve) on clinic laptop/box
+                                 |- :443  -&gt; ISDi       127.0.0.1:6200
+                                 |- :8443 -&gt; PhoneView  127.0.0.1:6201 --USB--&gt; phone</code></pre>
+                        <p>The client sees every action on their own phone screen and can end the session at any moment by unplugging the phone.</p>
+
+                        <h5>Session steps</h5>
+                        <ol>
+                            <li>Sign in to Tailscale on a personal, untagged device.</li>
+                            <li>If using a clinic laptop, start ISDi there with <code>isdi run --no-browser</code>, replace <code>127.0.0.1:6200</code> with the tailnet name, and send the link over a private channel. The token changes every time ISDi starts.</li>
+                            <li>Open the session link. ISDi signs you in and removes the token from the address bar. If an email link scanner rewrites the link, copy the full URL into the address bar or paste the access token on the sign-in page.</li>
+                            <li>Wait for the advocate or client to connect the phone using <a href="#iphone">Connecting an iPhone</a> or <a href="#android">Connecting an Android phone</a>.</li>
+                            <li>Scan as usual. Click PhoneView to open the live screen view at <code>https://&lt;same-host&gt;:8443</code>, already signed in.</li>
+                            <li>When finished, click Close App and End Session. This stops ISDi and PhoneView and invalidates the links.</li>
+                            <li>Remind the client or advocate to complete <a href="#after">After the scan</a>.</li>
+                        </ol>
+
+                        <h5 id="remote-setup">One-time Tailscale setup</h5>
+                        <p>Full setup details are in <a href="https://github.com/stopipv/isdi/blob/main/remote.md" target="_blank" rel="noopener">remote.md</a>.</p>
+                        <ol>
+                            <li>In the Tailscale admin console, enable MagicDNS and HTTPS Certificates.</li>
+                            <li>Add an access rule allowing only <code>group:consultants</code> to reach <code>tag:clinic-laptop</code> on TCP ports <code>443</code> and <code>8443</code>. Consultants should use personal, untagged devices so Tailscale passes their identity to PhoneView's audit log.</li>
+                            <li>Tag the clinic laptop or box as <code>tag:clinic-laptop</code> and choose Disable key expiry so it does not drop off the tailnet after 180 days.</li>
+                            <li>Install ISDi and PhoneView with <code>pip install "isdi-scanner[phoneview]"</code> on Python 3.11 or newer.</li>
+                            <li>Publish both services inside the tailnet:
+                                <pre class="mt-2 mb-1"><code>tailscale serve --bg --https=443 http://127.0.0.1:6200
+tailscale serve --bg --https=8443 http://127.0.0.1:6201
+tailscale serve status</code></pre>
+                            </li>
+                        </ol>
+                        <p>Use <code>tailscale serve</code>, never <code>tailscale funnel</code>, which publishes to the whole internet. Do not use <code>isdi run --host</code> for remote access; it has no TLS. To stop remote access completely, run <code>tailscale serve reset</code>.</p>
+
+                        <h5 id="remote-security">Security limits</h5>
+                        <p>PhoneView logs each view and screenshot action with the consultant's Tailscale login to <code>~/.cache/isdi/logs/phoneview-audit.jsonl</code>. No video frames, keystrokes, or clipboard contents are stored. Remote access does not protect against someone with access to the clinic laptop itself, a leaked link while ISDi is running, or trust left on the phone after the session.</p>
+
+                        <h5 id="troubleshooting-remote">Troubleshooting</h5>
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Symptom</th>
+                                        <th>Fix</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Browser cannot reach the <code>ts.net</code> address</td>
+                                        <td>Confirm the consultant is signed in to the tailnet and allowed by the access rule. Check the clinic laptop or box is online with <code>tailscale status</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>HTTPS or certificate error</td>
+                                        <td>Enable MagicDNS and HTTPS Certificates in the Tailscale admin console.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>502 Bad Gateway</code></td>
+                                        <td>ISDi is not running on the clinic laptop or box.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>Access denied</code></td>
+                                        <td>The link is from an earlier run. Use the link from the current <code>isdi run</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PhoneView tab: <code>Same-origin browser required</code></td>
+                                        <td>Set <code>ISDI_PHONEVIEW_PUBLIC_URL</code> to the address in the browser tab and restart ISDi.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Laptop disappears from tailnet after months</td>
+                                        <td>Key expiry. Choose Disable key expiry for the machine in the Tailscale admin console.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="remote-advocate" role="tabpanel">
+                        <h4>Remote sessions: Advocate</h4>
+                        <p>The small clinic computer at your office runs ISDi automatically and has no monitor. You do not need to install software or open a website.</p>
+                        <p>The client sees every action on their own phone screen and can end the session at any moment by unplugging the phone.</p>
+
+                        <ol>
+                            <li>Plug the clinic computer into power and Ethernet, or make sure it is connected to the office Wi-Fi.</li>
+                            <li>Plug the client's phone into the clinic computer with a data USB cable.</li>
+                            <li>Help the client complete the on-phone prompts in <a href="#iphone">Connecting an iPhone</a> or <a href="#android">Connecting an Android phone</a>. Skip the steps that say "In ISDi".</li>
+                            <li>When the consultant finishes, unplug the phone and help the client complete <a href="#after">After the scan</a>.</li>
+                        </ol>
+
+                        <h5 id="troubleshooting-advocate">Troubleshooting</h5>
+                        <div class="table-wrap">
+                            <table class="table table-sm table-bordered">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th>Symptom</th>
+                                        <th>Fix</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Consultant says the clinic computer is offline</td>
+                                        <td>Check the power and Ethernet cables. Unplug power for 10 seconds, plug it back in, and wait 2 minutes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Office Wi-Fi needs to be set up</td>
+                                        <td>When the computer has no saved network, a temporary Wi-Fi network named <code>Wyse-Setup-NN</code> appears. Join it with a phone or laptop and open <code>http://10.42.0.1</code> to choose the office Wi-Fi with the consultant.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border p-4 my-4">
+                Found a problem with these instructions or the tool? Please
+                <a href="https://github.com/stopipv/isdi/issues" target="_blank" rel="noopener">open an issue on GitHub</a>
+                or email <a href="mailto:rahul@cs.cornell.edu">rahul@cs.cornell.edu</a>.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+  var navLinks = document.querySelectorAll('#inst-tabs a[data-pane]');
+  var panes = document.querySelectorAll('#inst-content > .tab-pane');
+
+  function showHash(rawHash) {
+    var id = (rawHash || '').replace(/^#/, '') || 'before';
+    var target = document.getElementById(id);
+    var pane = target ? target.closest('.tab-pane') : null;
+    if (!pane) pane = document.getElementById('before');
+
+    panes.forEach(function (p) { p.classList.toggle('active', p === pane); });
+    navLinks.forEach(function (a) {
+      var on = a.getAttribute('data-pane') === pane.id;
+      a.classList.toggle('active', on);
+      a.classList.toggle('font-weight-bold', on);
+      a.classList.toggle('text-dark', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+
+    if (target && target !== pane) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+      setTimeout(function () { window.scrollTo(0, 0); }, 0);
+    }
+  }
+
+  window.addEventListener('hashchange', function () { showHash(window.location.hash); });
+  if (window.location.hash) showHash(window.location.hash);
+})();
+</script>
+<!-- === ISDI TEMPLATE BODY END === -->
+</body>
+</html>
